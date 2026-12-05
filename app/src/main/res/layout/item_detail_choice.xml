@@ -8,16 +8,16 @@
     android:layout_marginHorizontal="12dp">
 
     <View
-        style="@style/Widget.Conscience.Divider.Inset"
+        style="?attr/rf_style_Widget_Conscience_Divider_Inset"
         android:id="@+id/choiceDivider"
         android:layout_width="match_parent" />
 
     <com.google.android.material.checkbox.MaterialCheckBox
+        style="?attr/rf_site_item_detail_choice_choice"
         android:id="@+id/choice"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:button="@drawable/sel_check"
-        android:fontFamily="@font/inter_medium"
+        android:button="?attr/rf_drawable_sel_check"
         android:gravity="center_vertical"
         android:minHeight="56dp"
         android:paddingStart="0dp"

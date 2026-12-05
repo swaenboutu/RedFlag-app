@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- State card: filled with state_card_bg, hairline edge and a 2dp top rule (visible in dark mode, where the card is only one step above the page). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/state_card_bg__d03" />
+            <stroke android:width="1dp" android:color="@color/state_card_edge__d03" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+    <item android:gravity="top" android:height="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/state_card_rule__d03" />
+            <corners android:topLeftRadius="4dp" android:topRightRadius="4dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -6,9 +6,9 @@
     android:viewportHeight="81">
     <!-- The Red Flag glyph on its own: planted on the corner of the app icon on the interruption screen (colors follow light/dark). -->
     <path
-        android:fillColor="@color/interruption_flag_pole"
+        android:fillColor="?attr/rf_color_interruption_flag_pole"
         android:pathData="M9.5,0h0a9.5,9.5 0 0 1 9.5,9.5v62a9.5,9.5 0 0 1 -9.5,9.5h-0a9.5,9.5 0 0 1 -9.5,-9.5v-62a9.5,9.5 0 0 1 9.5,-9.5z" />
     <path
-        android:fillColor="@color/interruption_flag_head"
+        android:fillColor="?attr/rf_color_interruption_flag_head"
         android:pathData="M39,0h23a9,9 0 0 1 9,9v29a9,9 0 0 1 -9,9h-23a9,9 0 0 1 -9,-9v-29a9,9 0 0 1 9,-9z" />
 </vector>

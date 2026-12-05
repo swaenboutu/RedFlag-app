@@ -18,6 +18,7 @@ import app.redflag.data.displayLabel
 import app.redflag.databinding.ActivityInterstitialBinding
 import app.redflag.ui.common.formatPause
 import app.redflag.ui.common.iconOf
+import app.redflag.ui.common.themeColor
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -119,7 +120,7 @@ class InterstitialActivity : AppCompatActivity() {
             if (start < 0) return@apply
             val end = start + appName.length
             setSpan(StyleSpan(Typeface.BOLD), start, end, 0)
-            setSpan(ForegroundColorSpan(ContextCompat.getColor(this@InterstitialActivity, R.color.interruption_text)), start, end, 0)
+            setSpan(ForegroundColorSpan(themeColor(R.attr.rf_color_interruption_text)), start, end, 0)
         }
     }
 

@@ -13,7 +13,7 @@
     android:orientation="vertical">
 
     <View
-        style="@style/Widget.Conscience.Divider"
+        style="?attr/rf_style_Widget_Conscience_Divider"
         android:id="@+id/divider"
         android:layout_width="match_parent"
         android:layout_marginStart="70dp"
@@ -30,7 +30,7 @@
             android:id="@+id/icon"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:background="@drawable/bg_icon_12"
+            android:background="?attr/rf_drawable_bg_icon_12"
             android:importantForAccessibility="no" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
@@ -38,7 +38,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:button="@drawable/sel_check"
+            android:button="?attr/rf_drawable_sel_check"
             android:ellipsize="end"
             android:fontFamily="@font/inter_medium"
             android:gravity="left|center_vertical"

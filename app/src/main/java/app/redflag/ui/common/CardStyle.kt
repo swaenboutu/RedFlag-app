@@ -9,7 +9,6 @@ import androidx.core.content.ContextCompat
 import app.redflag.R
 import com.google.android.material.color.MaterialColors
 
-const val CARD_RADIUS_DP = 20
 const val CARD_GAP_DP = 10
 
 /**
@@ -18,7 +17,7 @@ const val CARD_GAP_DP = 10
  */
 fun View.applyCard(roundTop: Boolean, roundBottom: Boolean, gapAfterDp: Int) {
     val density = resources.displayMetrics.density
-    val radius = CARD_RADIUS_DP * density
+    val radius = context.themeInt(R.attr.rf_k_cardRadiusDp) * density
     val top = if (roundTop) radius else 0f
     val bottom = if (roundBottom) radius else 0f
     val surface = MaterialColors.getColor(this@applyCard, com.google.android.material.R.attr.colorSurface)
@@ -34,8 +33,9 @@ fun View.applyCard(roundTop: Boolean, roundBottom: Boolean, gapAfterDp: Int) {
  * sides only and the first and last ones also on the top and bottom.
  */
 private fun View.outlinedCardBackground(surface: Int, top: Float, bottom: Float, density: Float): Drawable {
-    val line = ContextCompat.getColor(context, R.color.line)
-    val stroke = maxOf(1, density.toInt())
+    val line = context.themeColor(R.attr.rf_k_cardStroke)
+    val strokeDp = context.themeInt(R.attr.rf_k_cardStrokeDp)
+    val stroke = maxOf(strokeDp, (strokeDp * density).toInt())
     fun shape(color: Int, t: Float, b: Float) = GradientDrawable().apply {
         setColor(color)
         cornerRadii = floatArrayOf(t, t, t, t, b, b, b, b)

@@ -10,11 +10,11 @@
     android:paddingBottom="24dp">
 
     <View
-        style="@style/Widget.Conscience.SheetHandle"
+        style="?attr/rf_style_Widget_Conscience_SheetHandle"
         android:layout_width="36dp" />
 
     <app.redflag.ui.common.HeadingTextView
-        style="@style/Widget.Conscience.ScreenTitle.Large"
+        style="?attr/rf_style_Widget_Conscience_ScreenTitle_Large"
         android:layout_width="match_parent"
         android:layout_marginTop="20dp"
         android:text="@string/dialog_edit_title" />
@@ -36,7 +36,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:autofillHints="none"
-        android:background="@drawable/bg_field"
+        android:background="?attr/rf_drawable_bg_field"
         android:imeOptions="actionDone"
         android:inputType="textCapSentences|textMultiLine"
         android:maxLines="4"
@@ -70,15 +70,15 @@
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
-            style="@style/Widget.Conscience.SheetCancelButton"
+            style="?attr/rf_style_Widget_Conscience_SheetCancelButton"
             android:id="@+id/btnCancel"
             android:layout_width="0dp"
             android:layout_weight="38"
             android:text="@string/cancel" />
 
         <com.google.android.material.button.MaterialButton
+            style="?attr/rf_site_sheet_edit_problem_btnConfirm"
             android:id="@+id/btnConfirm"
-            style="@style/Widget.Material3.Button"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="12dp"
@@ -86,7 +86,6 @@
             android:fontFamily="@font/inter_semibold"
             android:text="@string/save"
             android:textSize="16sp"
-            android:textStyle="bold"
-            app:cornerRadius="28dp" />
+            android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

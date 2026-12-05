@@ -1,16 +1,19 @@
 package app.redflag.ui.settings
 
 import android.app.ActivityManager
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import app.redflag.R
 import app.redflag.container
@@ -22,7 +25,10 @@ import app.redflag.databinding.ActivitySettingsBinding
 import app.redflag.databinding.ItemSettingRowBinding
 import app.redflag.service.isFrictionServiceEnabled
 import app.redflag.ui.common.AccessibilityDisclosureDialog
+import app.redflag.ui.common.DesignVariant
 import app.redflag.ui.common.formatPause
+import app.redflag.ui.common.themeColor
+import app.redflag.ui.home.HomeActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -92,10 +98,51 @@ class SettingsActivity : AppCompatActivity() {
             root.setOnClickListener { toggle.toggle() }
             toggle.setOnCheckedChangeListener { _, checked -> settings.setAlwaysShowOnboarding(checked) }
         }
+        addDesignRow()
         setupRow(binding.rowSampleData, R.string.settings_debug_sample_title, R.string.settings_debug_sample_subtitle) { addSampleData() }
         binding.rowSampleData.chevron.visibility = View.GONE
         setupRow(binding.rowReset, R.string.settings_debug_reset_title, R.string.settings_debug_reset_subtitle) { confirmReset() }
         binding.rowReset.chevron.visibility = View.GONE
+    }
+
+    /** Debug: a "Design" row at the top of the Debug card, to preview the design proposals (see [DesignVariant]). */
+    private fun addDesignRow() {
+        val card = binding.cardDebug
+        val row = ItemSettingRowBinding.inflate(layoutInflater, card, false)
+        setupRow(row, R.string.settings_debug_design_title, R.string.settings_debug_design_subtitle) { showDesignDialog() }
+        row.value.text = settings.designVariant.value.label(this)
+        val density = resources.displayMetrics.density
+        val divider = View(this).apply {
+            setBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOutlineVariant))
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, maxOf(1, density.toInt())).apply {
+                marginStart = (16 * density).toInt()
+                marginEnd = (16 * density).toInt()
+            }
+        }
+        card.addView(row.root, 0)
+        card.addView(divider, 1)
+    }
+
+    /** The list of designs; picking one opens the app again on the Home screen, then here, with the new look. */
+    private fun showDesignDialog() {
+        val variants = DesignVariant.entries
+        val current = variants.indexOf(settings.designVariant.value)
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.settings_debug_design_title)
+            .setSingleChoiceItems(variants.map { it.label(this) }.toTypedArray(), current) { dialog, which ->
+                dialog.dismiss()
+                if (which == current) return@setSingleChoiceItems
+                settings.setDesignVariant(variants[which])
+                startActivities(
+                    arrayOf(
+                        Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
+                        Intent(this, SettingsActivity::class.java),
+                    ),
+                )
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     /**
@@ -143,7 +190,7 @@ class SettingsActivity : AppCompatActivity() {
         value.setText(if (granted) R.string.permissions_granted else R.string.permissions_missing)
         dot.visibility = View.VISIBLE
         dot.backgroundTintList = ColorStateList.valueOf(
-            ContextCompat.getColor(this@SettingsActivity, if (granted) R.color.status_ok else R.color.status_warning),
+            themeColor(if (granted) R.attr.rf_color_status_ok else R.attr.rf_k_statusMissing),
         )
     }
 

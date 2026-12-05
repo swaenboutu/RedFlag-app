@@ -31,7 +31,7 @@
             android:paddingBottom="16dp">
 
             <app.redflag.ui.common.HeadingTextView
-                style="@style/Widget.Conscience.ScreenTitle.Hero"
+                style="?attr/rf_style_Widget_Conscience_ScreenTitle_Hero"
                 android:id="@+id/title"
                 android:layout_width="match_parent"
                 android:text="@string/onboarding_welcome_title" />
@@ -45,7 +45,7 @@
                 <ImageView
                     android:layout_width="44dp"
                     android:layout_height="44dp"
-                    android:background="@drawable/bg_icon_tile"
+                    android:background="?attr/rf_drawable_bg_icon_tile"
                     android:importantForAccessibility="no"
                     android:padding="11dp"
                     android:src="@drawable/ic_nav_tag"
@@ -86,7 +86,7 @@
                 <ImageView
                     android:layout_width="44dp"
                     android:layout_height="44dp"
-                    android:background="@drawable/bg_icon_tile"
+                    android:background="?attr/rf_drawable_bg_icon_tile"
                     android:importantForAccessibility="no"
                     android:padding="11dp"
                     android:src="@drawable/ic_pause"
@@ -127,7 +127,7 @@
                 <ImageView
                     android:layout_width="44dp"
                     android:layout_height="44dp"
-                    android:background="@drawable/bg_icon_tile"
+                    android:background="?attr/rf_drawable_bg_icon_tile"
                     android:importantForAccessibility="no"
                     android:padding="11dp"
                     android:src="@drawable/ic_check_mark"
@@ -160,10 +160,10 @@
             </LinearLayout>
 
             <LinearLayout
+                style="?attr/rf_site_activity_onboarding_n20"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_note_card"
                 android:orientation="horizontal"
                 android:padding="14dp">
 
@@ -205,7 +205,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_bottom_bar"
+        android:background="?attr/rf_drawable_bg_bottom_bar"
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingTop="10dp"
@@ -213,7 +213,7 @@
         android:paddingBottom="16dp">
 
         <com.google.android.material.button.MaterialButton
-            style="@style/Widget.Conscience.BigButton"
+            style="?attr/rf_style_Widget_Conscience_BigButton"
             android:id="@+id/btnStart"
             android:layout_width="match_parent"
             android:text="@string/onboarding_start" />

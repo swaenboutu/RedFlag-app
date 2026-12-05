@@ -16,14 +16,14 @@
         android:paddingEnd="20dp">
 
         <ImageButton
-            style="@style/Widget.Conscience.HeaderButton.Tinted"
+            style="?attr/rf_style_Widget_Conscience_HeaderButton_Tinted"
             android:id="@+id/back"
             android:layout_width="44dp"
             android:contentDescription="@string/back"
             android:src="@drawable/ic_arrow_back" />
 
         <app.redflag.ui.common.HeadingTextView
-            style="@style/Widget.Conscience.ScreenTitle"
+            style="?attr/rf_style_Widget_Conscience_ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_marginStart="4dp"
             android:text="@string/settings_help_title" />

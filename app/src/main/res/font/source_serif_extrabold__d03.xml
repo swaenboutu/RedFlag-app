@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Source Serif 4 (OFL, instanced and subset) weight 800, for the very large titles. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/source_serif_w800__d03"
+        android:fontStyle="normal"
+        android:fontWeight="800" />
+</font-family>

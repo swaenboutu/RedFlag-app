@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glass card: tonal fill, no outline. A faint all-sides halo plus a soft bottom shadow gives ambient elevation. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_shadow_soft__d07" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item android:left="0.75dp" android:right="0.75dp" android:top="0.75dp" android:bottom="1.5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_shadow__d07" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item android:left="0.75dp" android:right="0.75dp" android:top="0.75dp" android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurface" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -22,8 +22,9 @@ import app.redflag.ui.apps.AppsSheet
 import app.redflag.ui.apps.bindLinkedApps
 import app.redflag.ui.common.BottomNav
 import app.redflag.ui.common.EditProblemSheet
-import app.redflag.ui.common.themeIcon
 import app.redflag.ui.common.screenViewModel
+import app.redflag.ui.common.themeColor
+import app.redflag.ui.common.themeIcon
 import kotlinx.coroutines.launch
 
 /** Détail d'une problématique : intitulé modifiable, apps liées (dissociables), ajout de liens. */
@@ -84,7 +85,7 @@ class ProblemDetailActivity : AppCompatActivity() {
         setImageResource(if (favorite) R.drawable.ic_star_filled else R.drawable.ic_star_outline)
         imageTintList = ColorStateList.valueOf(
             if (favorite) {
-                ContextCompat.getColor(context, R.color.favorite_star)
+                context.themeColor(R.attr.rf_color_favorite_star)
             } else {
                 MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface)
             },

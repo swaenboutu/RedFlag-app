@@ -14,11 +14,10 @@
         layout="@layout/view_onboarding_topbar" />
 
     <app.redflag.ui.common.HeadingTextView
-        style="@style/Widget.Conscience.ScreenTitle.Hero"
+        style="?attr/rf_site_item_onboarding_header_n2"
         android:layout_width="match_parent"
         android:layout_marginTop="20dp"
-        android:text="@string/onboarding_problems_title"
-        app:lineHeight="38dp" />
+        android:text="@string/onboarding_problems_title" />
 
     <TextView
         android:layout_width="match_parent"

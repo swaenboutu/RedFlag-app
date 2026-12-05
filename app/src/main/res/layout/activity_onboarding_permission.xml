@@ -31,7 +31,7 @@
             android:paddingBottom="16dp">
 
             <app.redflag.ui.common.HeadingTextView
-                style="@style/Widget.Conscience.ScreenTitle.Large"
+                style="?attr/rf_style_Widget_Conscience_ScreenTitle_Large"
                 android:layout_width="match_parent"
                 android:text="@string/onboarding_permission_title" />
 
@@ -54,12 +54,12 @@
                 <TextView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:background="@drawable/bg_step_number"
+                    android:background="?attr/rf_drawable_bg_step_number"
                     android:fontFamily="@font/inter_semibold"
                     android:gravity="center"
                     android:importantForAccessibility="no"
                     android:text="1"
-                    android:textColor="@color/check_mark"
+                    android:textColor="?attr/rf_color_check_mark"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -88,12 +88,12 @@
                 <TextView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:background="@drawable/bg_step_number"
+                    android:background="?attr/rf_drawable_bg_step_number"
                     android:fontFamily="@font/inter_semibold"
                     android:gravity="center"
                     android:importantForAccessibility="no"
                     android:text="2"
-                    android:textColor="@color/check_mark"
+                    android:textColor="?attr/rf_color_check_mark"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -116,7 +116,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_sample_row"
+                        android:background="?attr/rf_drawable_bg_sample_row"
                         android:gravity="center_vertical"
                         android:importantForAccessibility="no"
                         android:paddingStart="16dp"
@@ -128,7 +128,7 @@
                             android:layout_width="20dp"
                             android:layout_height="23dp"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_flag_light" />
+                            android:src="?attr/rf_drawable_ic_flag_light" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -173,12 +173,12 @@
                 <TextView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:background="@drawable/bg_step_number"
+                    android:background="?attr/rf_drawable_bg_step_number"
                     android:fontFamily="@font/inter_semibold"
                     android:gravity="center"
                     android:importantForAccessibility="no"
                     android:text="3"
-                    android:textColor="@color/check_mark"
+                    android:textColor="?attr/rf_color_check_mark"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -199,10 +199,10 @@
             </LinearLayout>
 
             <LinearLayout
+                style="?attr/rf_site_activity_onboarding_permission_n24"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_note_card"
                 android:orientation="vertical"
                 android:padding="12dp">
 
@@ -292,7 +292,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_bottom_bar"
+        android:background="?attr/rf_drawable_bg_bottom_bar"
         android:orientation="vertical"
         android:paddingStart="20dp"
         android:paddingTop="10dp"
@@ -300,7 +300,7 @@
         android:paddingBottom="0dp">
 
         <com.google.android.material.button.MaterialButton
-            style="@style/Widget.Conscience.BigButton"
+            style="?attr/rf_style_Widget_Conscience_BigButton"
             android:id="@+id/btnMain"
             android:layout_width="match_parent" />
 

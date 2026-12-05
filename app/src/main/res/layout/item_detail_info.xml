@@ -6,7 +6,7 @@
     android:layout_marginStart="12dp"
     android:layout_marginTop="16dp"
     android:layout_marginEnd="12dp"
-    android:background="@drawable/bg_info_box"
+    android:background="?attr/rf_drawable_bg_info_box"
     android:padding="16dp"
-    android:textColor="@color/on_warning_container"
+    android:textColor="?attr/rf_color_on_warning_container"
     android:textSize="12.5sp" />

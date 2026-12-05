@@ -12,7 +12,7 @@
         android:id="@+id/appIcon"
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:background="@drawable/bg_icon_18"
+        android:background="?attr/rf_drawable_bg_icon_18"
         android:importantForAccessibility="no" />
 
     <LinearLayout
@@ -23,14 +23,13 @@
         android:orientation="vertical">
 
         <app.redflag.ui.common.HeadingTextView
+            style="?attr/rf_site_item_detail_header_appName"
             android:id="@+id/appName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/bricolage_grotesque"
             android:includeFontPadding="false"
             android:textColor="?attr/colorOnSurface"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textSize="24sp" />
 
         <TextView
             android:id="@+id/appSubtitle"

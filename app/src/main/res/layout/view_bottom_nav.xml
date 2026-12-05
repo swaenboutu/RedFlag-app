@@ -7,22 +7,22 @@
     android:orientation="vertical">
 
     <View
-        style="@style/Widget.Conscience.Divider"
+        style="?attr/rf_site_view_bottom_nav_n1"
         android:layout_width="match_parent" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
+        style="?attr/rf_site_view_bottom_nav_bottomNav"
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorSurface"
         app:elevation="0dp"
         android:minHeight="64dp"
         app:itemPaddingBottom="6dp"
         app:itemPaddingTop="6dp"
-        app:itemActiveIndicatorStyle="@style/Widget.Conscience.NavIndicator"
+        app:itemActiveIndicatorStyle="?attr/rf_style_Widget_Conscience_NavIndicator"
         app:itemIconTint="@color/nav_icon_tint"
-        app:itemTextAppearanceActive="@style/TextAppearance.Conscience.NavActive"
-        app:itemTextAppearanceInactive="@style/TextAppearance.Conscience.NavInactive"
+        app:itemTextAppearanceActive="?attr/rf_style_TextAppearance_Conscience_NavActive"
+        app:itemTextAppearanceInactive="?attr/rf_style_TextAppearance_Conscience_NavInactive"
         app:itemTextColor="@color/nav_label_tint"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav" />

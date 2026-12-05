@@ -10,7 +10,7 @@
     android:orientation="vertical">
 
     <View
-        style="@style/Widget.Conscience.Divider.Inset"
+        style="?attr/rf_style_Widget_Conscience_Divider_Inset"
         android:id="@+id/questionDivider"
         android:layout_width="match_parent" />
 

@@ -13,6 +13,8 @@ import app.redflag.data.displayLabel
 import app.redflag.databinding.ItemAppBinding
 import app.redflag.ui.common.applyCard
 import app.redflag.ui.common.dp
+import app.redflag.ui.common.themeColor
+import app.redflag.ui.common.themeResId
 
 /** The list of apps: a single white card, with the issues of each app as chips. */
 class AppListAdapter(
@@ -66,8 +68,8 @@ class AppListAdapter(
             marginEnd = 6.dp(parent)
         }
         this.text = text
-        background = androidx.core.content.ContextCompat.getDrawable(context, R.drawable.bg_chip_warning)
-        setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.on_warning_container))
+        background = androidx.core.content.ContextCompat.getDrawable(context, context.themeResId(R.attr.rf_drawable_bg_chip_warning))
+        setTextColor(context.themeColor(R.attr.rf_color_on_warning_container))
         typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.inter_medium)
         setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f)
         gravity = android.view.Gravity.CENTER

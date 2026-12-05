@@ -6,8 +6,8 @@
     android:viewportWidth="18"
     android:viewportHeight="18">
     <path
-        android:fillColor="@color/chart_snoozed"
+        android:fillColor="?attr/rf_color_chart_snoozed"
         android:pathData="M5,1.5h8a3.5,3.5 0 0 1 3.5,3.5v8a3.5,3.5 0 0 1 -3.5,3.5h-8a3.5,3.5 0 0 1 -3.5,-3.5v-8a3.5,3.5 0 0 1 3.5,-3.5z"
-        android:strokeColor="@color/chart_ink"
+        android:strokeColor="?attr/rf_color_chart_ink"
         android:strokeWidth="1.5" />
 </vector>

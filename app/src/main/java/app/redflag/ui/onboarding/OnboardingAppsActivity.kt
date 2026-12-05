@@ -16,6 +16,7 @@ import app.redflag.R
 import app.redflag.databinding.ActivityOnboardingAppsBinding
 import app.redflag.ui.common.dp
 import app.redflag.ui.common.screenViewModel
+import app.redflag.ui.common.themeColor
 import app.redflag.ui.common.themeIcon
 import app.redflag.ui.common.underline
 import kotlinx.coroutines.launch
@@ -88,7 +89,7 @@ class OnboardingAppsActivity : AppCompatActivity() {
         for (i in 0 until total) {
             getChildAt(i).background = GradientDrawable().apply {
                 cornerRadius = 2.dp(this@with).toFloat()
-                setColor(ContextCompat.getColor(context, if (i < position) R.color.ink else R.color.line))
+                setColor(context.themeColor(if (i < position) R.attr.rf_k_progressDone else R.attr.rf_k_progressTodo))
             }
         }
     }

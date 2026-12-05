@@ -16,14 +16,14 @@
         android:orientation="horizontal">
 
         <ImageButton
-            style="@style/Widget.Conscience.HeaderButton"
+            style="?attr/rf_style_Widget_Conscience_HeaderButton"
             android:id="@+id/menuButton"
             android:layout_width="44dp"
             android:contentDescription="@string/menu_open"
             android:src="@drawable/ic_menu" />
 
         <app.redflag.ui.common.HeadingTextView
-            style="@style/Widget.Conscience.ScreenTitle"
+            style="?attr/rf_style_Widget_Conscience_ScreenTitle"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
@@ -38,15 +38,15 @@
         android:layout_marginStart="12dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="12dp"
-        android:background="@drawable/bg_card_white"
+        android:background="?attr/rf_drawable_bg_card_white"
         android:orientation="vertical"
         android:padding="16dp">
 
         <TextView
+            style="?attr/rf_site_activity_stats_summaryValue"
             android:id="@+id/summaryValue"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/bricolage_grotesque"
             android:includeFontPadding="false"
             android:textColor="?attr/colorOnSurface"
             android:textSize="32sp"
@@ -61,20 +61,18 @@
             android:textSize="13sp" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
+            style="?attr/rf_site_activity_stats_summaryProgress"
             android:id="@+id/summaryProgress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
             android:importantForAccessibility="no"
-            app:indicatorColor="@color/ink"
-            app:trackColor="@color/chart_grid"
-            app:trackCornerRadius="4dp"
             app:trackStopIndicatorSize="0dp"
             app:trackThickness="8dp" />
     </LinearLayout>
 
     <app.redflag.ui.common.HeadingTextView
-        style="@style/Widget.Conscience.SettingsSection"
+        style="?attr/rf_style_Widget_Conscience_SettingsSection"
         android:text="@string/stats_apps_section" />
 
     <FrameLayout

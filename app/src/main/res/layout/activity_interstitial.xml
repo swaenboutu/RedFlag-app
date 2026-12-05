@@ -25,7 +25,7 @@
             android:layout_width="88dp"
             android:layout_height="88dp"
             android:layout_gravity="bottom|center_horizontal"
-            android:background="@drawable/bg_interruption_icon"
+            android:background="?attr/rf_drawable_bg_interruption_icon"
             android:importantForAccessibility="no" />
 
         <ImageView
@@ -34,20 +34,20 @@
             android:layout_gravity="top|end"
             android:layout_marginEnd="1dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_flag" />
+            android:src="?attr/rf_drawable_ic_flag" />
     </FrameLayout>
 
     <app.redflag.ui.common.HeadingTextView
+        style="?attr/rf_site_activity_interstitial_title"
         android:id="@+id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:fontFamily="@font/bricolage_grotesque_extrabold"
         android:gravity="center"
         android:includeFontPadding="false"
         android:text="@string/interstitial_title"
         android:textStyle="bold"
-        android:textColor="@color/interruption_text"
+        android:textColor="?attr/rf_color_interruption_text"
         android:textSize="44sp" />
 
     <TextView
@@ -57,7 +57,7 @@
         android:layout_marginTop="14dp"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:textColor="@color/interruption_text_muted"
+        android:textColor="?attr/rf_color_interruption_text_muted"
         android:textSize="17sp"
         app:lineHeight="24dp" />
 
@@ -70,6 +70,7 @@
         android:overScrollMode="never">
 
         <TextView
+            style="?attr/rf_site_activity_interstitial_problems"
             android:id="@+id/problems"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -78,27 +79,27 @@
             android:includeFontPadding="false"
             android:paddingTop="16dp"
             android:paddingBottom="16dp"
-            android:textColor="@color/interruption_text"
+            android:textColor="?attr/rf_color_interruption_text"
             android:textSize="18sp"
             app:lineHeight="28dp" />
     </ScrollView>
 
     <app.redflag.ui.common.HeadingTextView
+        style="?attr/rf_site_activity_interstitial_question"
         android:id="@+id/question"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/bricolage_grotesque"
         android:gravity="center"
         android:includeFontPadding="false"
         android:text="@string/interstitial_question"
-        android:textColor="@color/interruption_text"
+        android:textColor="?attr/rf_color_interruption_text"
         android:textSize="28sp"
         android:textStyle="bold"
         app:lineHeight="36dp" />
 
     <com.google.android.material.button.MaterialButton
+        style="?attr/rf_site_activity_interstitial_btnContinue"
         android:id="@+id/btnContinue"
-        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="24dp"
@@ -106,15 +107,12 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:text="@string/btn_continue"
-        android:textColor="@color/interruption_text"
-        android:textSize="17sp"
-        app:cornerRadius="28dp"
-        app:strokeColor="@color/interruption_outline"
-        app:strokeWidth="1.5dp" />
+        android:textColor="?attr/rf_color_interruption_text"
+        android:textSize="17sp" />
 
     <com.google.android.material.button.MaterialButton
+        style="?attr/rf_site_activity_interstitial_btnBack"
         android:id="@+id/btnBack"
-        style="@style/Widget.Material3.Button"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="12dp"
@@ -122,13 +120,11 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:text="@string/btn_back"
-        android:textColor="@color/interruption_background"
         android:textSize="17sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/interruption_text"
-        app:cornerRadius="28dp" />
+        android:textStyle="bold" />
 
     <TextView
+        style="?attr/rf_site_activity_interstitial_btnPause"
         android:id="@+id/btnPause"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -139,7 +135,7 @@
         android:gravity="center"
         android:minHeight="48dp"
         android:text="@string/btn_pause"
-        android:textColor="@color/interruption_text_subtle"
+        android:textColor="?attr/rf_color_interruption_text_subtle"
         android:textSize="14sp" />
 </LinearLayout>
 </FrameLayout>

@@ -33,10 +33,10 @@
             android:paddingVertical="10dp">
 
             <app.redflag.ui.common.HeadingTextView
+                style="?attr/rf_site_item_manager_theme_themeTitle"
                 android:id="@+id/themeTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/bricolage_grotesque"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -59,7 +59,7 @@
     </LinearLayout>
 
     <View
-        style="@style/Widget.Conscience.Divider"
+        style="?attr/rf_style_Widget_Conscience_Divider"
         android:id="@+id/themeDivider"
         android:layout_width="match_parent"
         android:visibility="gone" />

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Brand colors (cream, navy ink, coral accents), light or dark with the phone: every color goes through the tokens of colors.xml. -->
-    <style name="Theme.Conscience" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Conscience" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_fill</item>
         <item name="colorOnPrimary">@color/on_primary_fill</item>
         <item name="colorSecondaryContainer">@color/secondary_container</item>

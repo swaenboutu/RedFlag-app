@@ -5,7 +5,7 @@
     android:orientation="vertical">
 
     <View
-        style="@style/Widget.Conscience.Divider"
+        style="?attr/rf_style_Widget_Conscience_Divider"
         android:id="@+id/divider"
         android:layout_width="match_parent" />
 

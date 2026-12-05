@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the 10 design proposals (debug design selector): do not edit by hand. -->
+<resources>
+    <color name="accent_crimson__d03">#A8112A</color>
+    <color name="app_background__d03">#F7F3EA</color>
+    <color name="brand_ink__d03">@color/logo_ink__d03</color>
+    <color name="chart_blocked__d03">@color/logo_ink__d03</color>
+    <color name="chart_bypassed__d03">@color/surface_warm__d03</color>
+    <color name="chart_grid__d03">#DDD6C6</color>
+    <color name="chart_ink__d03">@color/logo_ink__d03</color>
+    <color name="chart_snoozed__d03">#CBC4B4</color>
+    <color name="check_fill__d03">@color/logo_ink__d03</color>
+    <color name="check_mark__d03">@color/logo_paper__d03</color>
+    <color name="checkbox_off__d03">#6F685C</color>
+    <color name="dialog_surface__d03">@color/surface_warm__d03</color>
+    <color name="favorite_star__d03">#A8112A</color>
+    <color name="filter_selected__d03">@color/logo_ink__d03</color>
+    <color name="ink__d03">@color/logo_ink__d03</color>
+    <color name="ink_secondary__d03">#4A443A</color>
+    <color name="interruption_background__d03">@color/logo_paper__d03</color>
+    <color name="interruption_flag_head__d03">#A8112A</color>
+    <color name="interruption_flag_pole__d03">@color/logo_ink__d03</color>
+    <color name="interruption_outline__d03">#3A352D</color>
+    <color name="interruption_text__d03">@color/logo_ink__d03</color>
+    <color name="interruption_text_muted__d03">#3A352D</color>
+    <color name="interruption_text_subtle__d03">#3A352D</color>
+    <color name="interstitial_accent__d03">#A8112A</color>
+    <color name="interstitial_circle__d03">#2B2620</color>
+    <color name="interstitial_divider__d03">#3A342C</color>
+    <color name="interstitial_outline__d03">#6F685C</color>
+    <color name="interstitial_scroll_thumb__d03">#8A8272</color>
+    <color name="interstitial_text__d03">@color/logo_paper__d03</color>
+    <color name="line__d03">#C9C1AF</color>
+    <color name="logo_crimson__d03">#D8283F</color>
+    <color name="logo_ink__d03">#16130F</color>
+    <color name="logo_paper__d03">#F7F3EA</color>
+    <color name="logo_tile__d03">@color/logo_ink__d03</color>
+    <color name="nav_icon_active__d03">@color/logo_paper__d03</color>
+    <color name="nav_inactive__d03">@color/ink_secondary__d03</color>
+    <color name="nav_indicator__d03">#16130F</color>
+    <color name="nav_label_active__d03">@color/logo_ink__d03</color>
+    <color name="on_filter_selected__d03">@color/logo_paper__d03</color>
+    <color name="on_primary_fill__d03">@color/logo_paper__d03</color>
+    <color name="on_warning_container__d03">#3A352D</color>
+    <color name="outline__d03">#6F685C</color>
+    <color name="primary_fill__d03">@color/logo_ink__d03</color>
+    <color name="secondary_container__d03">#E6DFCF</color>
+    <color name="state_card_bg__d03">#16130F</color>
+    <color name="state_card_edge__d03">#16130F</color>
+    <color name="state_card_flag__d03">#E8465C</color>
+    <color name="state_card_outline__d03">#8A8272</color>
+    <color name="state_card_rule__d03">#16130F</color>
+    <color name="state_card_text__d03">#F7F3EA</color>
+    <color name="state_card_text_muted__d03">#CFC8B9</color>
+    <color name="status_missing__d03">#4A443A</color>
+    <color name="status_ok__d03">#16130F</color>
+    <color name="surface_variant__d03">#EDE8DB</color>
+    <color name="surface_warm__d03">#FCFAF4</color>
+    <color name="warning_container__d03">#EDE8DB</color>
+    <style name="Design03.Base.Theme.Conscience" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary_fill__d03</item>
+        <item name="materialSwitchStyle">@style/Design03.Widget.Conscience.Switch</item>
+        <item name="colorOnPrimary">@color/on_primary_fill__d03</item>
+        <item name="colorSecondaryContainer">@color/secondary_container__d03</item>
+        <item name="colorOnSecondaryContainer">@color/ink__d03</item>
+        <item name="android:colorBackground">@color/app_background__d03</item>
+        <item name="android:windowBackground">@color/app_background__d03</item>
+        <item name="android:statusBarColor">@color/app_background__d03</item>
+        <item name="android:navigationBarColor">@color/surface_warm__d03</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="colorSurface">@color/surface_warm__d03</item>
+        <item name="colorOnSurface">@color/ink__d03</item>
+        <item name="colorSurfaceVariant">@color/surface_variant__d03</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_warm__d03</item>
+        <item name="colorSurfaceContainerLow">@color/surface_warm__d03</item>
+        <item name="colorSurfaceContainer">@color/surface_warm__d03</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_warm__d03</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_warm__d03</item>
+        <item name="colorOutline">@color/outline__d03</item>
+        <item name="materialAlertDialogTheme">@style/Design03.ThemeOverlay.Conscience.MaterialAlertDialog</item>
+        <item name="bottomSheetDialogTheme">@style/Design03.ThemeOverlay.Conscience.BottomSheetDialog</item>
+        <item name="colorOnSurfaceVariant">@color/ink_secondary__d03</item>
+        <item name="colorOutlineVariant">@color/line__d03</item>
+        <item name="shapeAppearanceSmallComponent">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceMediumComponent">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceLargeComponent">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceCornerExtraSmall">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceCornerSmall">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceCornerMedium">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceCornerLarge">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+        <item name="colorError">@color/accent_crimson__d03</item>
+        <item name="colorTertiary">@color/accent_crimson__d03</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="textAppearanceDisplayLarge">@style/Design03.TextAppearance.Conscience.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/Design03.TextAppearance.Conscience.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/Design03.TextAppearance.Conscience.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/Design03.TextAppearance.Conscience.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/Design03.TextAppearance.Conscience.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/Design03.TextAppearance.Conscience.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/Design03.TextAppearance.Conscience.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/Design03.TextAppearance.Conscience.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/Design03.TextAppearance.Conscience.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/Design03.TextAppearance.Conscience.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/Design03.TextAppearance.Conscience.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/Design03.TextAppearance.Conscience.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/Design03.TextAppearance.Conscience.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/Design03.TextAppearance.Conscience.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/Design03.TextAppearance.Conscience.LabelSmall</item>
+    </style>
+    <style name="Design03.ShapeAppearance.Conscience.Sharp" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">4dp</item>
+    </style>
+    <style name="Design03.ShapeAppearance.Conscience.SheetTop" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">4dp</item>
+        <item name="cornerSizeTopRight">4dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="Design03.ThemeOverlay.Conscience.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/dialog_surface__d03</item>
+        <item name="colorSurface">@color/dialog_surface__d03</item>
+        <item name="dialogCornerRadius">4dp</item>
+    </style>
+    <style name="Design03.ThemeOverlay.Conscience.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Design03.Widget.Conscience.BottomSheet</item>
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+    <style name="Design03.Widget.Conscience.BottomSheet" parent="Widget.Material3.BottomSheet">
+        <item name="backgroundTint">@color/surface_warm__d03</item>
+        <item name="shapeAppearance">@style/Design03.ShapeAppearance.Conscience.SheetTop</item>
+        <item name="shapeAppearanceOverlay">@style/Design03.ShapeAppearance.Conscience.SheetTop</item>
+    </style>
+    <style name="Design03.Theme.Conscience.Interstitial" parent="Design03.Theme.Conscience">
+        <item name="android:windowBackground">@color/interruption_background__d03</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/interruption_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/interruption_light_bars</item>
+    </style>
+    <style name="Design03.Widget.Conscience.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbIcon">@null</item>
+        <item name="thumbTint">@color/switch_thumb__d03</item>
+        <item name="track">@drawable/switch_track_sharp__d03</item>
+        <item name="trackTint">@color/switch_track__d03</item>
+        <item name="android:thumb">@drawable/switch_thumb_sharp__d03</item>
+        <item name="trackDecorationTint">@android:color/transparent</item>
+    </style>
+    <style name="Design03.Widget.Conscience.SettingsSection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">20dp</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:layout_marginEnd">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.SettingsCard" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">12dp</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:background">@drawable/bg_card_white__d03</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Design03.Widget.Conscience.SettingsDivider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:layout_marginEnd">16dp</item>
+        <item name="android:background">?attr/colorOutlineVariant</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Design03.Widget.Conscience.SegmentItem" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_segment_item__d03</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/segment_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.FilterChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:background">@drawable/bg_filter_chip__d03</item>
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingHorizontal">12dp</item>
+        <item name="android:textColor">@color/filter_chip_text</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_indicator__d03</item>
+        <item name="shapeAppearance">@style/Design03.ShapeAppearance.Conscience.Sharp</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.NavActive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.NavInactive" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.BigButton" parent="">
+        <item name="android:layout_height">52dp</item>
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="cornerRadius">4dp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.Divider" parent="">
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">?attr/colorOutlineVariant</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Design03.Widget.Conscience.Divider.Inset" parent="Design03.Widget.Conscience.Divider">
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginHorizontal">16dp</item>
+        <item name="android:background">?attr/colorOutlineVariant</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Design03.Widget.Conscience.HeaderButton" parent="">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+    <style name="Design03.Widget.Conscience.HeaderButton.Large" parent="Design03.Widget.Conscience.HeaderButton">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">?attr/colorOnSurface</item>
+    </style>
+    <style name="Design03.Widget.Conscience.HeaderButton.Tinted" parent="Design03.Widget.Conscience.HeaderButton">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">?attr/colorOnSurface</item>
+    </style>
+    <style name="Design03.Widget.Conscience.ScreenTitle" parent="">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">26sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.ScreenTitle.Hero" parent="Design03.Widget.Conscience.ScreenTitle">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/source_serif_extrabold__d03</item>
+        <item name="fontFamily">@font/source_serif_extrabold__d03</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">30sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.ScreenTitle.Large" parent="Design03.Widget.Conscience.ScreenTitle">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">28sp</item>
+    </style>
+    <style name="Design03.Widget.Conscience.SheetCancelButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="cornerRadius">4dp</item>
+        <item name="strokeColor">@color/outline__d03</item>
+    </style>
+    <style name="Design03.Widget.Conscience.SheetHandle" parent="">
+        <item name="android:layout_height">4dp</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:background">@drawable/bg_sheet_handle__d03</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/source_serif__d03</item>
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Design03.TextAppearance.Conscience.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Design03.Theme.Conscience" parent="Design03.Base.Theme.Conscience">
+        <item name="rf_color_app_background">@color/app_background__d03</item>
+        <item name="rf_color_chart_blocked">@color/chart_blocked__d03</item>
+        <item name="rf_color_chart_bypassed">@color/chart_bypassed__d03</item>
+        <item name="rf_color_chart_grid">@color/chart_grid__d03</item>
+        <item name="rf_color_chart_ink">@color/chart_ink__d03</item>
+        <item name="rf_color_chart_snoozed">@color/chart_snoozed__d03</item>
+        <item name="rf_color_check_fill">@color/check_fill__d03</item>
+        <item name="rf_color_check_mark">@color/check_mark__d03</item>
+        <item name="rf_color_checkbox_off">@color/checkbox_off__d03</item>
+        <item name="rf_color_favorite_star">@color/favorite_star__d03</item>
+        <item name="rf_color_filter_selected">@color/filter_selected__d03</item>
+        <item name="rf_color_ink">@color/ink__d03</item>
+        <item name="rf_color_interruption_flag_head">@color/interruption_flag_head__d03</item>
+        <item name="rf_color_interruption_flag_pole">@color/interruption_flag_pole__d03</item>
+        <item name="rf_color_interruption_text">@color/interruption_text__d03</item>
+        <item name="rf_color_interruption_text_muted">@color/interruption_text_muted__d03</item>
+        <item name="rf_color_interruption_text_subtle">@color/interruption_text_subtle__d03</item>
+        <item name="rf_color_interstitial_accent">@color/interstitial_accent__d03</item>
+        <item name="rf_color_interstitial_outline">@color/interstitial_outline__d03</item>
+        <item name="rf_color_line">@color/line__d03</item>
+        <item name="rf_color_nav_icon_active">@color/nav_icon_active__d03</item>
+        <item name="rf_color_nav_inactive">@color/nav_inactive__d03</item>
+        <item name="rf_color_nav_label_active">@color/nav_label_active__d03</item>
+        <item name="rf_color_on_filter_selected">@color/on_filter_selected__d03</item>
+        <item name="rf_color_on_primary_fill">@color/on_primary_fill__d03</item>
+        <item name="rf_color_on_warning_container">@color/on_warning_container__d03</item>
+        <item name="rf_color_outline">@color/outline__d03</item>
+        <item name="rf_color_primary_fill">@color/primary_fill__d03</item>
+        <item name="rf_color_state_card_bg">@color/state_card_bg__d03</item>
+        <item name="rf_color_state_card_flag">@color/state_card_flag__d03</item>
+        <item name="rf_color_state_card_outline">@color/state_card_outline__d03</item>
+        <item name="rf_color_state_card_text">@color/state_card_text__d03</item>
+        <item name="rf_color_state_card_text_muted">@color/state_card_text_muted__d03</item>
+        <item name="rf_color_status_ok">@color/status_ok__d03</item>
+        <item name="rf_color_status_warning">@color/status_warning</item>
+        <item name="rf_color_surface_variant">@color/surface_variant__d03</item>
+        <item name="rf_color_surface_warm">@color/surface_warm__d03</item>
+        <item name="rf_color_warning_container">@color/warning_container__d03</item>
+        <item name="rf_drawable_bg_app_icon_tile">@drawable/bg_app_icon_tile__d03</item>
+        <item name="rf_drawable_bg_bottom_bar">@drawable/bg_bottom_bar</item>
+        <item name="rf_drawable_bg_button_dashed">@drawable/bg_button_dashed__d03</item>
+        <item name="rf_drawable_bg_card_white">@drawable/bg_card_white__d03</item>
+        <item name="rf_drawable_bg_chip_warning">@drawable/bg_chip_warning__d03</item>
+        <item name="rf_drawable_bg_circle_active">@drawable/bg_circle_active__d03</item>
+        <item name="rf_drawable_bg_circle_inactive">@drawable/bg_circle_inactive__d03</item>
+        <item name="rf_drawable_bg_circle_paused">@drawable/bg_circle_paused__d03</item>
+        <item name="rf_drawable_bg_drawer">@drawable/bg_drawer__d03</item>
+        <item name="rf_drawable_bg_field">@drawable/bg_field__d03</item>
+        <item name="rf_drawable_bg_icon_12">@drawable/bg_icon_12__d03</item>
+        <item name="rf_drawable_bg_icon_18">@drawable/bg_icon_18__d03</item>
+        <item name="rf_drawable_bg_icon_tile">@drawable/bg_icon_tile__d03</item>
+        <item name="rf_drawable_bg_info_box">@drawable/bg_info_box__d03</item>
+        <item name="rf_drawable_bg_interruption_icon">@drawable/bg_interruption_icon__d03</item>
+        <item name="rf_drawable_bg_sample_row">@drawable/bg_sample_row__d03</item>
+        <item name="rf_drawable_bg_search">@drawable/bg_search__d03</item>
+        <item name="rf_drawable_bg_segment">@drawable/bg_segment__d03</item>
+        <item name="rf_drawable_bg_state_active">@drawable/bg_state_active__d03</item>
+        <item name="rf_drawable_bg_state_inactive">@drawable/bg_state_inactive__d03</item>
+        <item name="rf_drawable_bg_state_paused">@drawable/bg_state_paused__d03</item>
+        <item name="rf_drawable_bg_status_dot">@drawable/bg_status_dot__d03</item>
+        <item name="rf_drawable_bg_step_number">@drawable/bg_step_number__d03</item>
+        <item name="rf_drawable_ic_flag">@drawable/ic_flag__d03</item>
+        <item name="rf_drawable_ic_flag_light">@drawable/ic_flag_light__d03</item>
+        <item name="rf_drawable_ic_flag_state">@drawable/ic_flag_state__d03</item>
+        <item name="rf_drawable_ic_legend_closed">@drawable/ic_legend_closed</item>
+        <item name="rf_drawable_ic_legend_snoozed">@drawable/ic_legend_snoozed</item>
+        <item name="rf_drawable_sel_check">@drawable/sel_check__d03</item>
+        <item name="rf_k_cardRadiusDp">4</item>
+        <item name="rf_k_cardStroke">@color/line__d03</item>
+        <item name="rf_k_cardStrokeDp">1</item>
+        <item name="rf_k_chartBarRadiusDp">1</item>
+        <item name="rf_k_progressDone">@color/ink__d03</item>
+        <item name="rf_k_progressTodo">@color/line__d03</item>
+        <item name="rf_k_sheetSurface">@color/surface_warm__d03</item>
+        <item name="rf_k_statusMissing">@color/status_missing__d03</item>
+        <item name="rf_site_activity_about_licenseLink">@style/Site.activity_about_licenseLink</item>
+        <item name="rf_site_activity_about_n10">@style/Design03.Site.activity_about_n10</item>
+        <item name="rf_site_activity_about_n6">@style/Design03.Site.activity_about_n6</item>
+        <item name="rf_site_activity_about_sourceLink">@style/Site.activity_about_sourceLink</item>
+        <item name="rf_site_activity_app_stats_appName">@style/Design03.Site.activity_app_stats_appName</item>
+        <item name="rf_site_activity_app_stats_headline">@style/Design03.Site.activity_app_stats_headline</item>
+        <item name="rf_site_activity_app_stats_metricClosed">@style/Design03.Site.activity_app_stats_metricClosed</item>
+        <item name="rf_site_activity_app_stats_metricOpened">@style/Design03.Site.activity_app_stats_metricOpened</item>
+        <item name="rf_site_activity_app_stats_metricSnoozed">@style/Design03.Site.activity_app_stats_metricSnoozed</item>
+        <item name="rf_site_activity_app_stats_n25">@style/Design03.Site.activity_app_stats_n25</item>
+        <item name="rf_site_activity_app_stats_n28">@style/Design03.Site.activity_app_stats_n28</item>
+        <item name="rf_site_activity_app_stats_n31">@style/Design03.Site.activity_app_stats_n31</item>
+        <item name="rf_site_activity_app_stats_rangeCaption">@style/Site.activity_app_stats_rangeCaption</item>
+        <item name="rf_site_activity_home_activateText">@style/Site.activity_home_activateText</item>
+        <item name="rf_site_activity_home_avoidedCard">@style/Design03.Site.activity_home_avoidedCard</item>
+        <item name="rf_site_activity_home_avoidedLabel">@style/Site.activity_home_avoidedLabel</item>
+        <item name="rf_site_activity_home_avoidedValue">@style/Design03.Site.activity_home_avoidedValue</item>
+        <item name="rf_site_activity_home_btnPause">@style/Design03.Site.activity_home_btnPause</item>
+        <item name="rf_site_activity_home_btnResume">@style/Design03.Site.activity_home_btnResume</item>
+        <item name="rf_site_activity_home_n12">@style/Site.activity_home_n12</item>
+        <item name="rf_site_activity_home_n13">@style/Design03.Site.activity_home_n13</item>
+        <item name="rf_site_activity_home_n22">@style/Site.activity_home_n22</item>
+        <item name="rf_site_activity_home_n32">@style/Site.activity_home_n32</item>
+        <item name="rf_site_activity_home_n7">@style/Design03.Site.activity_home_n7</item>
+        <item name="rf_site_activity_home_topAppCard">@style/Design03.Site.activity_home_topAppCard</item>
+        <item name="rf_site_activity_home_topAppName">@style/Site.activity_home_topAppName</item>
+        <item name="rf_site_activity_home_topIssueBar">@style/Design03.Site.activity_home_topIssueBar</item>
+        <item name="rf_site_activity_home_topIssueCard">@style/Design03.Site.activity_home_topIssueCard</item>
+        <item name="rf_site_activity_home_topIssueName">@style/Site.activity_home_topIssueName</item>
+        <item name="rf_site_activity_interstitial_btnBack">@style/Design03.Site.activity_interstitial_btnBack</item>
+        <item name="rf_site_activity_interstitial_btnContinue">@style/Design03.Site.activity_interstitial_btnContinue</item>
+        <item name="rf_site_activity_interstitial_btnPause">@style/Site.activity_interstitial_btnPause</item>
+        <item name="rf_site_activity_interstitial_problems">@style/Site.activity_interstitial_problems</item>
+        <item name="rf_site_activity_interstitial_question">@style/Design03.Site.activity_interstitial_question</item>
+        <item name="rf_site_activity_interstitial_title">@style/Design03.Site.activity_interstitial_title</item>
+        <item name="rf_site_activity_onboarding_n20">@style/Design03.Site.activity_onboarding_n20</item>
+        <item name="rf_site_activity_onboarding_permission_n24">@style/Design03.Site.activity_onboarding_permission_n24</item>
+        <item name="rf_site_activity_problem_detail_n14">@style/Design03.Site.activity_problem_detail_n14</item>
+        <item name="rf_site_activity_problems_manager_newProblem">@style/Design03.Site.activity_problems_manager_newProblem</item>
+        <item name="rf_site_activity_stats_summaryProgress">@style/Design03.Site.activity_stats_summaryProgress</item>
+        <item name="rf_site_activity_stats_summaryValue">@style/Design03.Site.activity_stats_summaryValue</item>
+        <item name="rf_site_item_detail_choice_choice">@style/Site.item_detail_choice_choice</item>
+        <item name="rf_site_item_detail_header_appName">@style/Design03.Site.item_detail_header_appName</item>
+        <item name="rf_site_item_manager_theme_themeTitle">@style/Design03.Site.item_manager_theme_themeTitle</item>
+        <item name="rf_site_item_onboarding_header_n2">@style/Design03.Site.item_onboarding_header_n2</item>
+        <item name="rf_site_sheet_apps_btnConfirm">@style/Design03.Site.sheet_apps_btnConfirm</item>
+        <item name="rf_site_sheet_edit_problem_btnConfirm">@style/Design03.Site.sheet_edit_problem_btnConfirm</item>
+        <item name="rf_site_sheet_new_problem_btnConfirm">@style/Design03.Site.sheet_new_problem_btnConfirm</item>
+        <item name="rf_site_sheet_new_problem_n11">@style/Design03.Site.sheet_new_problem_n11</item>
+        <item name="rf_site_sheet_options_btnCancel">@style/Design03.Site.sheet_options_btnCancel</item>
+        <item name="rf_site_sheet_options_btnConfirm">@style/Design03.Site.sheet_options_btnConfirm</item>
+        <item name="rf_site_view_bottom_nav_bottomNav">@style/Site.view_bottom_nav_bottomNav</item>
+        <item name="rf_site_view_bottom_nav_n1">@style/Design03.Site.view_bottom_nav_n1</item>
+        <item name="rf_site_view_drawer_n3">@style/Design03.Site.view_drawer_n3</item>
+        <item name="rf_site_view_onboarding_topbar_topbarName">@style/Design03.Site.view_onboarding_topbar_topbarName</item>
+        <item name="rf_style_TextAppearance_Conscience_NavActive">@style/Design03.TextAppearance.Conscience.NavActive</item>
+        <item name="rf_style_TextAppearance_Conscience_NavInactive">@style/Design03.TextAppearance.Conscience.NavInactive</item>
+        <item name="rf_style_Widget_Conscience_BigButton">@style/Design03.Widget.Conscience.BigButton</item>
+        <item name="rf_style_Widget_Conscience_Divider">@style/Design03.Widget.Conscience.Divider</item>
+        <item name="rf_style_Widget_Conscience_Divider_Inset">@style/Design03.Widget.Conscience.Divider.Inset</item>
+        <item name="rf_style_Widget_Conscience_FilterChip">@style/Design03.Widget.Conscience.FilterChip</item>
+        <item name="rf_style_Widget_Conscience_HeaderButton">@style/Design03.Widget.Conscience.HeaderButton</item>
+        <item name="rf_style_Widget_Conscience_HeaderButton_Large">@style/Design03.Widget.Conscience.HeaderButton.Large</item>
+        <item name="rf_style_Widget_Conscience_HeaderButton_Tinted">@style/Design03.Widget.Conscience.HeaderButton.Tinted</item>
+        <item name="rf_style_Widget_Conscience_NavIndicator">@style/Design03.Widget.Conscience.NavIndicator</item>
+        <item name="rf_style_Widget_Conscience_ScreenTitle">@style/Design03.Widget.Conscience.ScreenTitle</item>
+        <item name="rf_style_Widget_Conscience_ScreenTitle_Hero">@style/Design03.Widget.Conscience.ScreenTitle.Hero</item>
+        <item name="rf_style_Widget_Conscience_ScreenTitle_Large">@style/Design03.Widget.Conscience.ScreenTitle.Large</item>
+        <item name="rf_style_Widget_Conscience_SegmentItem">@style/Design03.Widget.Conscience.SegmentItem</item>
+        <item name="rf_style_Widget_Conscience_SettingsCard">@style/Design03.Widget.Conscience.SettingsCard</item>
+        <item name="rf_style_Widget_Conscience_SettingsDivider">@style/Design03.Widget.Conscience.SettingsDivider</item>
+        <item name="rf_style_Widget_Conscience_SettingsSection">@style/Design03.Widget.Conscience.SettingsSection</item>
+        <item name="rf_style_Widget_Conscience_SheetCancelButton">@style/Design03.Widget.Conscience.SheetCancelButton</item>
+        <item name="rf_style_Widget_Conscience_SheetHandle">@style/Design03.Widget.Conscience.SheetHandle</item>
+    </style>
+    <style name="Design03.Site.activity_about_n6" parent="Design03.Widget.Conscience.SettingsCard">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_about_n10" parent="Design03.Widget.Conscience.SettingsCard">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_appName" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_headline" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_n25" parent="">
+        <item name="android:background">@drawable/bg_card_white__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_metricClosed" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_n28" parent="">
+        <item name="android:background">@drawable/bg_card_white__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_metricOpened" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_n31" parent="">
+        <item name="android:background">@drawable/bg_card_white__d03</item>
+    </style>
+    <style name="Design03.Site.activity_app_stats_metricSnoozed" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_n7" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_n13" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_btnPause" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">4dp</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+    <style name="Design03.Site.activity_home_btnResume" parent="">
+        <item name="cornerRadius">4dp</item>
+    </style>
+    <style name="Design03.Site.activity_home_avoidedCard" parent="">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_avoidedValue" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textColor">@color/accent_crimson__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_topAppCard" parent="">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_topIssueCard" parent="">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_home_topIssueBar" parent="">
+        <item name="indicatorColor">@color/ink__d03</item>
+        <item name="trackColor">@color/chart_grid__d03</item>
+        <item name="trackCornerRadius">0dp</item>
+    </style>
+    <style name="Design03.Site.activity_interstitial_title" parent="">
+        <item name="fontFamily">@font/source_serif_extrabold__d03</item>
+    </style>
+    <style name="Design03.Site.activity_interstitial_question" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_interstitial_btnContinue" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">4dp</item>
+        <item name="strokeColor">@color/interruption_outline__d03</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+    <style name="Design03.Site.activity_interstitial_btnBack" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/interruption_text__d03</item>
+        <item name="cornerRadius">4dp</item>
+        <item name="android:textColor">@color/interruption_background__d03</item>
+    </style>
+    <style name="Design03.Site.activity_onboarding_n20" parent="">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_onboarding_permission_n24" parent="">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_problem_detail_n14" parent="Design03.Widget.Conscience.SettingsCard">
+        <item name="android:background">@drawable/bg_note_card__d03</item>
+    </style>
+    <style name="Design03.Site.activity_problems_manager_newProblem" parent="">
+        <item name="elevation">2dp</item>
+        <item name="strokeColor">@color/ink__d03</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <style name="Design03.Site.activity_stats_summaryValue" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.activity_stats_summaryProgress" parent="">
+        <item name="indicatorColor">@color/ink__d03</item>
+        <item name="trackColor">@color/chart_grid__d03</item>
+        <item name="trackCornerRadius">0dp</item>
+    </style>
+    <style name="Design03.Site.item_detail_header_appName" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Design03.Site.item_manager_theme_themeTitle" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.item_onboarding_header_n2" parent="Design03.Widget.Conscience.ScreenTitle.Hero">
+        <item name="lineHeight">34dp</item>
+        <item name="android:textSize">34sp</item>
+    </style>
+    <style name="Design03.Site.sheet_apps_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">4dp</item>
+    </style>
+    <style name="Design03.Site.sheet_edit_problem_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">4dp</item>
+    </style>
+    <style name="Design03.Site.sheet_new_problem_n11" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusBottomEnd">4dp</item>
+        <item name="boxCornerRadiusBottomStart">4dp</item>
+        <item name="boxCornerRadiusTopEnd">4dp</item>
+        <item name="boxCornerRadiusTopStart">4dp</item>
+    </style>
+    <style name="Design03.Site.sheet_new_problem_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">4dp</item>
+    </style>
+    <style name="Design03.Site.sheet_options_btnCancel" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">4dp</item>
+        <item name="strokeColor">@color/outline__d03</item>
+    </style>
+    <style name="Design03.Site.sheet_options_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">4dp</item>
+    </style>
+    <style name="Design03.Site.view_bottom_nav_n1" parent="Design03.Widget.Conscience.Divider">
+    </style>
+    <style name="Design03.Site.view_drawer_n3" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+    <style name="Design03.Site.view_onboarding_topbar_topbarName" parent="">
+        <item name="fontFamily">@font/source_serif__d03</item>
+    </style>
+</resources>

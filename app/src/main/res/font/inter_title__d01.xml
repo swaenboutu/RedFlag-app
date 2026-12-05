@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inter 600 file served as the bold face: section titles with textStyle="bold". -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/inter_w600"
+        android:fontStyle="normal"
+        android:fontWeight="700" />
+</font-family>

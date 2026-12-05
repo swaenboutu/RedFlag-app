@@ -2,6 +2,7 @@ package app.redflag.data
 
 import android.content.Context
 import androidx.core.content.edit
+import app.redflag.ui.common.DesignVariant
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -54,6 +55,16 @@ class SettingsStore(context: Context, private val now: () -> Long = System::curr
 
     /** Vrai = la liste des applications masque les apps système (celles mises à jour par l'utilisateur restent). */
     val hideSystemApps: StateFlow<Boolean> = _hideSystemApps
+
+    private val _designVariant = MutableStateFlow(DesignVariant.fromKey(prefs.getString(KEY_DESIGN_VARIANT, null)))
+
+    /** Debug: the design proposal shown instead of the original look (applied to each screen as it opens, see [DesignVariant]). */
+    val designVariant: StateFlow<DesignVariant> = _designVariant
+
+    fun setDesignVariant(value: DesignVariant) {
+        prefs.edit { putString(KEY_DESIGN_VARIANT, value.key) }
+        _designVariant.value = value
+    }
 
     private val _debugMode = MutableStateFlow(prefs.getBoolean(KEY_DEBUG_MODE, false))
 
@@ -181,6 +192,7 @@ class SettingsStore(context: Context, private val now: () -> Long = System::curr
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_ALWAYS_SHOW_ONBOARDING = "always_show_onboarding"
         private const val KEY_DEBUG_MODE = "debug_mode"
+        private const val KEY_DESIGN_VARIANT = "design_variant"
         private const val KEY_DISMISSED_UNINSTALL = "dismissed_uninstall_suggestions"
     }
 }

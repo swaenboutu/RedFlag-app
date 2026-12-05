@@ -7,7 +7,7 @@
     android:orientation="vertical">
 
     <ImageButton
-        style="@style/Widget.Conscience.HeaderButton.Large"
+        style="?attr/rf_style_Widget_Conscience_HeaderButton_Large"
         android:id="@+id/back"
         android:layout_width="48dp"
         android:layout_marginStart="10dp"

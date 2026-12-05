@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The drawer: the page color, rounded on the side that meets the screen. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/app_background" />
+    <solid android:color="?attr/rf_color_app_background" />
     <corners
         android:bottomRightRadius="28dp"
         android:topRightRadius="28dp" />

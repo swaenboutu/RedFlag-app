@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drawer: the page color, rounded on the side that meets the screen. Only the right edge draws the hairline. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:bottom="-2dp"
+        android:left="-2dp"
+        android:top="-2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/surface_warm__d02" />
+            <stroke android:width="1dp" android:color="@color/line__d02" />
+            <corners
+                android:bottomRightRadius="16dp"
+                android:topRightRadius="16dp" />
+        </shape>
+    </item>
+</layer-list>

@@ -7,7 +7,7 @@
     android:orientation="vertical">
 
     <ImageButton
-        style="@style/Widget.Conscience.HeaderButton.Large"
+        style="?attr/rf_style_Widget_Conscience_HeaderButton_Large"
         android:id="@+id/back"
         android:layout_width="48dp"
         android:layout_marginStart="10dp"
@@ -46,7 +46,7 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:layout_gravity="bottom|start"
-                        android:background="@drawable/bg_icon_18"
+                        android:background="?attr/rf_drawable_bg_icon_18"
                         android:importantForAccessibility="no" />
 
                     <ImageView
@@ -54,7 +54,7 @@
                         android:layout_height="23dp"
                         android:layout_gravity="top|end"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_flag_light" />
+                        android:src="?attr/rf_drawable_ic_flag_light" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -65,14 +65,13 @@
                     android:orientation="vertical">
 
                     <app.redflag.ui.common.HeadingTextView
+                        style="?attr/rf_site_activity_app_stats_appName"
                         android:id="@+id/appName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/bricolage_grotesque"
                         android:includeFontPadding="false"
                         android:textColor="?attr/colorOnSurface"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
+                        android:textSize="32sp" />
 
                     <TextView
                         android:id="@+id/appSubtitle"
@@ -96,7 +95,7 @@
                 android:layout_marginStart="12dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="12dp"
-                android:background="@drawable/bg_card_white"
+                android:background="?attr/rf_drawable_bg_card_white"
                 android:orientation="vertical"
                 android:paddingStart="20dp"
                 android:paddingTop="16dp"
@@ -164,45 +163,45 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_segment"
+                    android:background="?attr/rf_drawable_bg_segment"
                     android:orientation="horizontal"
                     android:padding="4dp">
 
                     <TextView
                         android:id="@+id/rangeDay"
-                        style="@style/Widget.Conscience.SegmentItem"
+                        style="?attr/rf_style_Widget_Conscience_SegmentItem"
                         android:text="@string/stats_range_day" />
 
                     <TextView
                         android:id="@+id/rangeMonth"
-                        style="@style/Widget.Conscience.SegmentItem"
+                        style="?attr/rf_style_Widget_Conscience_SegmentItem"
                         android:text="@string/stats_range_month" />
 
                     <TextView
                         android:id="@+id/rangeYear"
-                        style="@style/Widget.Conscience.SegmentItem"
+                        style="?attr/rf_style_Widget_Conscience_SegmentItem"
                         android:text="@string/stats_range_year" />
                 </LinearLayout>
 
                 <TextView
+                    style="?attr/rf_site_activity_app_stats_rangeCaption"
                     android:id="@+id/rangeCaption"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="14sp" />
             </LinearLayout>
 
             <app.redflag.ui.common.HeadingTextView
+                style="?attr/rf_site_activity_app_stats_headline"
                 android:id="@+id/headline"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="20dp"
-                android:fontFamily="@font/bricolage_grotesque"
                 android:includeFontPadding="false"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="26sp"
@@ -219,19 +218,19 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
+                    style="?attr/rf_site_activity_app_stats_n25"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_card_white"
                     android:orientation="vertical"
                     android:padding="12dp">
 
                     <TextView
+                        style="?attr/rf_site_activity_app_stats_metricClosed"
                         android:id="@+id/metricClosed"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/bricolage_grotesque"
                         android:includeFontPadding="false"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="34sp"
@@ -242,7 +241,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:drawablePadding="6dp"
-                        android:drawableStart="@drawable/ic_legend_closed"
+                        android:drawableStart="?attr/rf_drawable_ic_legend_closed"
                         android:gravity="center_vertical"
                         android:maxLines="1"
                         android:text="@string/stats_metric_closed"
@@ -251,19 +250,19 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    style="?attr/rf_site_activity_app_stats_n28"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_card_white"
                     android:orientation="vertical"
                     android:padding="12dp">
 
                     <TextView
+                        style="?attr/rf_site_activity_app_stats_metricOpened"
                         android:id="@+id/metricOpened"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/bricolage_grotesque"
                         android:includeFontPadding="false"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="34sp"
@@ -283,19 +282,19 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    style="?attr/rf_site_activity_app_stats_n31"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_card_white"
                     android:orientation="vertical"
                     android:padding="12dp">
 
                     <TextView
+                        style="?attr/rf_site_activity_app_stats_metricSnoozed"
                         android:id="@+id/metricSnoozed"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/bricolage_grotesque"
                         android:includeFontPadding="false"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="34sp"
@@ -306,7 +305,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:drawablePadding="6dp"
-                        android:drawableStart="@drawable/ic_legend_snoozed"
+                        android:drawableStart="?attr/rf_drawable_ic_legend_snoozed"
                         android:gravity="center_vertical"
                         android:maxLines="1"
                         android:text="@string/stats_metric_snoozed"
@@ -321,7 +320,7 @@
                 android:layout_marginStart="12dp"
                 android:layout_marginTop="12dp"
                 android:layout_marginEnd="12dp"
-                android:background="@drawable/bg_card_white"
+                android:background="?attr/rf_drawable_bg_card_white"
                 android:orientation="vertical"
                 android:padding="16dp">
 

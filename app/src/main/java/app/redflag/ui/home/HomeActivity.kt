@@ -1,15 +1,15 @@
 package app.redflag.ui.home
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
-import android.content.res.ColorStateList
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.google.android.material.color.MaterialColors
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.color.MaterialColors
 import app.redflag.R
 import app.redflag.container
 import app.redflag.data.SettingsStore
@@ -22,6 +22,7 @@ import app.redflag.ui.common.dp
 import app.redflag.ui.common.formatResumeTime
 import app.redflag.ui.common.screenViewModel
 import app.redflag.ui.common.themeIcon
+import app.redflag.ui.common.themeResId
 import app.redflag.ui.common.underline
 import app.redflag.ui.onboarding.OnboardingActivity
 import app.redflag.ui.problems.ProblemDetailActivity
@@ -109,7 +110,7 @@ class HomeActivity : AppCompatActivity() {
         val app = state.topApp
         topAppChevron.visibility = if (app == null) View.GONE else View.VISIBLE
         if (app != null) {
-            topAppIcon.background = ContextCompat.getDrawable(this@HomeActivity, R.drawable.bg_icon_12)
+            topAppIcon.background = ContextCompat.getDrawable(this@HomeActivity, themeResId(R.attr.rf_drawable_bg_icon_12))
             topAppIcon.setPadding(0, 0, 0, 0)
             topAppIcon.imageTintList = null
             topAppIcon.clipToOutline = true
@@ -119,7 +120,7 @@ class HomeActivity : AppCompatActivity() {
             topAppCard.isClickable = true
             topAppCard.setOnClickListener { startActivity(AppStatsActivity.intent(this@HomeActivity, app.packageName, app.label)) }
         } else {
-            topAppIcon.background = ContextCompat.getDrawable(this@HomeActivity, R.drawable.bg_app_icon_tile)
+            topAppIcon.background = ContextCompat.getDrawable(this@HomeActivity, themeResId(R.attr.rf_drawable_bg_app_icon_tile))
             topAppIcon.setPadding(14.dp(topAppIcon), 14.dp(topAppIcon), 14.dp(topAppIcon), 14.dp(topAppIcon))
             topAppIcon.imageTintList = ColorStateList.valueOf(MaterialColors.getColor(topAppIcon, com.google.android.material.R.attr.colorOnSurface))
             topAppIcon.setImageResource(R.drawable.ic_nav_apps)

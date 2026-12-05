@@ -17,14 +17,14 @@
         android:orientation="horizontal">
 
         <ImageButton
-            style="@style/Widget.Conscience.HeaderButton"
+            style="?attr/rf_style_Widget_Conscience_HeaderButton"
             android:id="@+id/menuButton"
             android:layout_width="44dp"
             android:contentDescription="@string/menu_open"
             android:src="@drawable/ic_menu" />
 
         <app.redflag.ui.common.HeadingTextView
-            style="@style/Widget.Conscience.ScreenTitle"
+            style="?attr/rf_style_Widget_Conscience_ScreenTitle"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
@@ -47,7 +47,7 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:layout_marginEnd="20dp"
-        android:background="@drawable/bg_search"
+        android:background="?attr/rf_drawable_bg_search"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="14dp"
@@ -93,17 +93,17 @@
 
             <TextView
                 android:id="@+id/filterAll"
-                style="@style/Widget.Conscience.FilterChip"
+                style="?attr/rf_style_Widget_Conscience_FilterChip"
                 android:text="@string/filter_all" />
 
             <TextView
                 android:id="@+id/filterFlagged"
-                style="@style/Widget.Conscience.FilterChip"
+                style="?attr/rf_style_Widget_Conscience_FilterChip"
                 android:layout_marginStart="8dp" />
 
             <TextView
                 android:id="@+id/filterUnflagged"
-                style="@style/Widget.Conscience.FilterChip"
+                style="?attr/rf_style_Widget_Conscience_FilterChip"
                 android:layout_marginStart="8dp"
                 android:text="@string/filter_unflagged" />
         </LinearLayout>

@@ -11,6 +11,8 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
 import app.redflag.R
+import app.redflag.ui.common.themeColor
+import app.redflag.ui.common.themeInt
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -31,11 +33,11 @@ class StackedBarChartView @JvmOverloads constructor(
 ) : View(context, attrs) {
     private val density = resources.displayMetrics.density
     private val scaledDensity = resources.displayMetrics.scaledDensity
-    private val ink = ContextCompat.getColor(context, R.color.chart_ink)
+    private val ink = context.themeColor(R.attr.rf_color_chart_ink)
 
-    private val closedPaint = fill(R.color.chart_blocked)
-    private val openedFill = fill(R.color.chart_bypassed)
-    private val snoozedFill = fill(R.color.chart_snoozed)
+    private val closedPaint = fill(R.attr.rf_color_chart_blocked)
+    private val openedFill = fill(R.attr.rf_color_chart_bypassed)
+    private val snoozedFill = fill(R.attr.rf_color_chart_snoozed)
     private val outline = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.5f * density
@@ -47,7 +49,7 @@ class StackedBarChartView @JvmOverloads constructor(
         color = ink
     }
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = ContextCompat.getColor(context, R.color.chart_grid)
+        color = context.themeColor(R.attr.rf_color_chart_grid)
         strokeWidth = 1 * density
     }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -63,7 +65,7 @@ class StackedBarChartView @JvmOverloads constructor(
     private val rect = RectF()
     private val clip = Path()
 
-    private fun fill(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = ContextCompat.getColor(context, color) }
+    private fun fill(colorAttr: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = context.themeColor(colorAttr) }
 
     fun setBars(bars: List<ChartBar>) {
         this.bars = bars
@@ -126,7 +128,7 @@ class StackedBarChartView @JvmOverloads constructor(
     private enum class Kind { CLOSED, OPENED, SNOOZED }
 
     private fun drawSegment(canvas: Canvas, kind: Kind) {
-        val radius = min(6 * density, min(rect.width(), rect.height()) / 2)
+        val radius = min(context.themeInt(R.attr.rf_k_chartBarRadiusDp) * density, min(rect.width(), rect.height()) / 2)
         when (kind) {
             Kind.CLOSED -> canvas.drawRoundRect(rect, radius, radius, closedPaint)
             Kind.OPENED -> {

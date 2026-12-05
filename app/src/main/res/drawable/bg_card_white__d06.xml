@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded 28dp tonal card, no outline (same as bg_note_card), put on a container with clipToOutline to keep the touch effects inside the corners. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/colorSurface" />
+    <corners android:radius="28dp" />
+</shape>

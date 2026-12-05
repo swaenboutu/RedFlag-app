@@ -6,7 +6,7 @@
     android:layout_width="280dp"
     android:layout_height="match_parent"
     android:layout_gravity="start"
-    android:background="@drawable/bg_drawer"
+    android:background="?attr/rf_drawable_bg_drawer"
     android:clickable="true"
     android:focusable="true"
     android:orientation="vertical">
@@ -25,14 +25,14 @@
             android:layout_width="20dp"
             android:layout_height="23dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_flag_light" />
+            android:src="?attr/rf_drawable_ic_flag_light" />
 
         <app.redflag.ui.common.HeadingTextView
+            style="?attr/rf_site_view_drawer_n3"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:fontFamily="@font/bricolage_grotesque"
             android:includeFontPadding="false"
             android:text="@string/app_name"
             android:textColor="?attr/colorOnSurface"
@@ -40,7 +40,7 @@
             android:textStyle="bold" />
 
         <ImageButton
-            style="@style/Widget.Conscience.HeaderButton"
+            style="?attr/rf_style_Widget_Conscience_HeaderButton"
             android:id="@+id/drawerClose"
             android:layout_width="44dp"
             android:contentDescription="@string/menu_close"

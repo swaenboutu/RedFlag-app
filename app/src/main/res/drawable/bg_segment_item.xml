@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/filter_selected" />
+            <solid android:color="?attr/rf_color_filter_selected" />
             <corners android:radius="24dp" />
         </shape>
     </item>

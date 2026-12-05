@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The drawer (drawer_surface: page cream in light, raised cocoa #33201A in dark), rounded on the side that meets the screen. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/drawer_surface__d08" />
+    <corners
+        android:bottomRightRadius="32dp"
+        android:topRightRadius="32dp" />
+</shape>

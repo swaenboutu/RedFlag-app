@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the 10 design proposals (debug design selector): do not edit by hand. -->
+<resources>
+    <!-- Design variants: theme attributes through which the screens reach the resources of the selected design. -->
+    <attr name="rf_color_app_background" format="reference" />
+    <attr name="rf_color_chart_blocked" format="reference" />
+    <attr name="rf_color_chart_bypassed" format="reference" />
+    <attr name="rf_color_chart_grid" format="reference" />
+    <attr name="rf_color_chart_ink" format="reference" />
+    <attr name="rf_color_chart_snoozed" format="reference" />
+    <attr name="rf_color_check_fill" format="reference" />
+    <attr name="rf_color_check_mark" format="reference" />
+    <attr name="rf_color_checkbox_off" format="reference" />
+    <attr name="rf_color_favorite_star" format="reference" />
+    <attr name="rf_color_filter_selected" format="reference" />
+    <attr name="rf_color_ink" format="reference" />
+    <attr name="rf_color_interruption_flag_head" format="reference" />
+    <attr name="rf_color_interruption_flag_pole" format="reference" />
+    <attr name="rf_color_interruption_text" format="reference" />
+    <attr name="rf_color_interruption_text_muted" format="reference" />
+    <attr name="rf_color_interruption_text_subtle" format="reference" />
+    <attr name="rf_color_interstitial_accent" format="reference" />
+    <attr name="rf_color_interstitial_outline" format="reference" />
+    <attr name="rf_color_line" format="reference" />
+    <attr name="rf_color_nav_icon_active" format="reference" />
+    <attr name="rf_color_nav_inactive" format="reference" />
+    <attr name="rf_color_nav_label_active" format="reference" />
+    <attr name="rf_color_on_filter_selected" format="reference" />
+    <attr name="rf_color_on_primary_fill" format="reference" />
+    <attr name="rf_color_on_warning_container" format="reference" />
+    <attr name="rf_color_outline" format="reference" />
+    <attr name="rf_color_primary_fill" format="reference" />
+    <attr name="rf_color_state_card_bg" format="reference" />
+    <attr name="rf_color_state_card_flag" format="reference" />
+    <attr name="rf_color_state_card_outline" format="reference" />
+    <attr name="rf_color_state_card_text" format="reference" />
+    <attr name="rf_color_state_card_text_muted" format="reference" />
+    <attr name="rf_color_status_ok" format="reference" />
+    <attr name="rf_color_status_warning" format="reference" />
+    <attr name="rf_color_surface_variant" format="reference" />
+    <attr name="rf_color_surface_warm" format="reference" />
+    <attr name="rf_color_warning_container" format="reference" />
+    <attr name="rf_drawable_bg_app_icon_tile" format="reference" />
+    <attr name="rf_drawable_bg_bottom_bar" format="reference" />
+    <attr name="rf_drawable_bg_button_dashed" format="reference" />
+    <attr name="rf_drawable_bg_card_white" format="reference" />
+    <attr name="rf_drawable_bg_chip_warning" format="reference" />
+    <attr name="rf_drawable_bg_circle_active" format="reference" />
+    <attr name="rf_drawable_bg_circle_inactive" format="reference" />
+    <attr name="rf_drawable_bg_circle_paused" format="reference" />
+    <attr name="rf_drawable_bg_drawer" format="reference" />
+    <attr name="rf_drawable_bg_field" format="reference" />
+    <attr name="rf_drawable_bg_icon_12" format="reference" />
+    <attr name="rf_drawable_bg_icon_18" format="reference" />
+    <attr name="rf_drawable_bg_icon_tile" format="reference" />
+    <attr name="rf_drawable_bg_info_box" format="reference" />
+    <attr name="rf_drawable_bg_interruption_icon" format="reference" />
+    <attr name="rf_drawable_bg_sample_row" format="reference" />
+    <attr name="rf_drawable_bg_search" format="reference" />
+    <attr name="rf_drawable_bg_segment" format="reference" />
+    <attr name="rf_drawable_bg_state_active" format="reference" />
+    <attr name="rf_drawable_bg_state_inactive" format="reference" />
+    <attr name="rf_drawable_bg_state_paused" format="reference" />
+    <attr name="rf_drawable_bg_status_dot" format="reference" />
+    <attr name="rf_drawable_bg_step_number" format="reference" />
+    <attr name="rf_drawable_ic_flag" format="reference" />
+    <attr name="rf_drawable_ic_flag_light" format="reference" />
+    <attr name="rf_drawable_ic_flag_state" format="reference" />
+    <attr name="rf_drawable_ic_legend_closed" format="reference" />
+    <attr name="rf_drawable_ic_legend_snoozed" format="reference" />
+    <attr name="rf_drawable_sel_check" format="reference" />
+    <attr name="rf_k_cardRadiusDp" format="integer" />
+    <attr name="rf_k_cardStroke" format="reference" />
+    <attr name="rf_k_cardStrokeDp" format="integer" />
+    <attr name="rf_k_chartBarRadiusDp" format="integer" />
+    <attr name="rf_k_progressDone" format="reference" />
+    <attr name="rf_k_progressTodo" format="reference" />
+    <attr name="rf_k_sheetSurface" format="reference" />
+    <attr name="rf_k_statusMissing" format="reference" />
+    <attr name="rf_site_activity_about_licenseLink" format="reference" />
+    <attr name="rf_site_activity_about_n10" format="reference" />
+    <attr name="rf_site_activity_about_n6" format="reference" />
+    <attr name="rf_site_activity_about_sourceLink" format="reference" />
+    <attr name="rf_site_activity_app_stats_appName" format="reference" />
+    <attr name="rf_site_activity_app_stats_headline" format="reference" />
+    <attr name="rf_site_activity_app_stats_metricClosed" format="reference" />
+    <attr name="rf_site_activity_app_stats_metricOpened" format="reference" />
+    <attr name="rf_site_activity_app_stats_metricSnoozed" format="reference" />
+    <attr name="rf_site_activity_app_stats_n25" format="reference" />
+    <attr name="rf_site_activity_app_stats_n28" format="reference" />
+    <attr name="rf_site_activity_app_stats_n31" format="reference" />
+    <attr name="rf_site_activity_app_stats_rangeCaption" format="reference" />
+    <attr name="rf_site_activity_home_activateText" format="reference" />
+    <attr name="rf_site_activity_home_avoidedCard" format="reference" />
+    <attr name="rf_site_activity_home_avoidedLabel" format="reference" />
+    <attr name="rf_site_activity_home_avoidedValue" format="reference" />
+    <attr name="rf_site_activity_home_btnPause" format="reference" />
+    <attr name="rf_site_activity_home_btnResume" format="reference" />
+    <attr name="rf_site_activity_home_n12" format="reference" />
+    <attr name="rf_site_activity_home_n13" format="reference" />
+    <attr name="rf_site_activity_home_n22" format="reference" />
+    <attr name="rf_site_activity_home_n32" format="reference" />
+    <attr name="rf_site_activity_home_n7" format="reference" />
+    <attr name="rf_site_activity_home_topAppCard" format="reference" />
+    <attr name="rf_site_activity_home_topAppName" format="reference" />
+    <attr name="rf_site_activity_home_topIssueBar" format="reference" />
+    <attr name="rf_site_activity_home_topIssueCard" format="reference" />
+    <attr name="rf_site_activity_home_topIssueName" format="reference" />
+    <attr name="rf_site_activity_interstitial_btnBack" format="reference" />
+    <attr name="rf_site_activity_interstitial_btnContinue" format="reference" />
+    <attr name="rf_site_activity_interstitial_btnPause" format="reference" />
+    <attr name="rf_site_activity_interstitial_problems" format="reference" />
+    <attr name="rf_site_activity_interstitial_question" format="reference" />
+    <attr name="rf_site_activity_interstitial_title" format="reference" />
+    <attr name="rf_site_activity_onboarding_n20" format="reference" />
+    <attr name="rf_site_activity_onboarding_permission_n24" format="reference" />
+    <attr name="rf_site_activity_problem_detail_n14" format="reference" />
+    <attr name="rf_site_activity_problems_manager_newProblem" format="reference" />
+    <attr name="rf_site_activity_stats_summaryProgress" format="reference" />
+    <attr name="rf_site_activity_stats_summaryValue" format="reference" />
+    <attr name="rf_site_item_detail_choice_choice" format="reference" />
+    <attr name="rf_site_item_detail_header_appName" format="reference" />
+    <attr name="rf_site_item_manager_theme_themeTitle" format="reference" />
+    <attr name="rf_site_item_onboarding_header_n2" format="reference" />
+    <attr name="rf_site_sheet_apps_btnConfirm" format="reference" />
+    <attr name="rf_site_sheet_edit_problem_btnConfirm" format="reference" />
+    <attr name="rf_site_sheet_new_problem_btnConfirm" format="reference" />
+    <attr name="rf_site_sheet_new_problem_n11" format="reference" />
+    <attr name="rf_site_sheet_options_btnCancel" format="reference" />
+    <attr name="rf_site_sheet_options_btnConfirm" format="reference" />
+    <attr name="rf_site_view_bottom_nav_bottomNav" format="reference" />
+    <attr name="rf_site_view_bottom_nav_n1" format="reference" />
+    <attr name="rf_site_view_drawer_n3" format="reference" />
+    <attr name="rf_site_view_onboarding_topbar_topbarName" format="reference" />
+    <attr name="rf_style_TextAppearance_Conscience_NavActive" format="reference" />
+    <attr name="rf_style_TextAppearance_Conscience_NavInactive" format="reference" />
+    <attr name="rf_style_Widget_Conscience_BigButton" format="reference" />
+    <attr name="rf_style_Widget_Conscience_Divider" format="reference" />
+    <attr name="rf_style_Widget_Conscience_Divider_Inset" format="reference" />
+    <attr name="rf_style_Widget_Conscience_FilterChip" format="reference" />
+    <attr name="rf_style_Widget_Conscience_HeaderButton" format="reference" />
+    <attr name="rf_style_Widget_Conscience_HeaderButton_Large" format="reference" />
+    <attr name="rf_style_Widget_Conscience_HeaderButton_Tinted" format="reference" />
+    <attr name="rf_style_Widget_Conscience_NavIndicator" format="reference" />
+    <attr name="rf_style_Widget_Conscience_ScreenTitle" format="reference" />
+    <attr name="rf_style_Widget_Conscience_ScreenTitle_Hero" format="reference" />
+    <attr name="rf_style_Widget_Conscience_ScreenTitle_Large" format="reference" />
+    <attr name="rf_style_Widget_Conscience_SegmentItem" format="reference" />
+    <attr name="rf_style_Widget_Conscience_SettingsCard" format="reference" />
+    <attr name="rf_style_Widget_Conscience_SettingsDivider" format="reference" />
+    <attr name="rf_style_Widget_Conscience_SettingsSection" format="reference" />
+    <attr name="rf_style_Widget_Conscience_SheetCancelButton" format="reference" />
+    <attr name="rf_style_Widget_Conscience_SheetHandle" format="reference" />
+    <style name="Theme.Conscience" parent="Base.Theme.Conscience">
+        <item name="rf_color_app_background">@color/app_background</item>
+        <item name="rf_color_chart_blocked">@color/chart_blocked</item>
+        <item name="rf_color_chart_bypassed">@color/chart_bypassed</item>
+        <item name="rf_color_chart_grid">@color/chart_grid</item>
+        <item name="rf_color_chart_ink">@color/chart_ink</item>
+        <item name="rf_color_chart_snoozed">@color/chart_snoozed</item>
+        <item name="rf_color_check_fill">@color/check_fill</item>
+        <item name="rf_color_check_mark">@color/check_mark</item>
+        <item name="rf_color_checkbox_off">@color/checkbox_off</item>
+        <item name="rf_color_favorite_star">@color/favorite_star</item>
+        <item name="rf_color_filter_selected">@color/filter_selected</item>
+        <item name="rf_color_ink">@color/ink</item>
+        <item name="rf_color_interruption_flag_head">@color/interruption_flag_head</item>
+        <item name="rf_color_interruption_flag_pole">@color/interruption_flag_pole</item>
+        <item name="rf_color_interruption_text">@color/interruption_text</item>
+        <item name="rf_color_interruption_text_muted">@color/interruption_text_muted</item>
+        <item name="rf_color_interruption_text_subtle">@color/interruption_text_subtle</item>
+        <item name="rf_color_interstitial_accent">@color/interstitial_accent</item>
+        <item name="rf_color_interstitial_outline">@color/interstitial_outline</item>
+        <item name="rf_color_line">@color/line</item>
+        <item name="rf_color_nav_icon_active">@color/nav_icon_active</item>
+        <item name="rf_color_nav_inactive">@color/nav_inactive</item>
+        <item name="rf_color_nav_label_active">@color/nav_label_active</item>
+        <item name="rf_color_on_filter_selected">@color/on_filter_selected</item>
+        <item name="rf_color_on_primary_fill">@color/on_primary_fill</item>
+        <item name="rf_color_on_warning_container">@color/on_warning_container</item>
+        <item name="rf_color_outline">@color/outline</item>
+        <item name="rf_color_primary_fill">@color/primary_fill</item>
+        <item name="rf_color_state_card_bg">@color/state_card_bg</item>
+        <item name="rf_color_state_card_flag">@color/state_card_flag</item>
+        <item name="rf_color_state_card_outline">@color/state_card_outline</item>
+        <item name="rf_color_state_card_text">@color/state_card_text</item>
+        <item name="rf_color_state_card_text_muted">@color/state_card_text_muted</item>
+        <item name="rf_color_status_ok">@color/status_ok</item>
+        <item name="rf_color_status_warning">@color/status_warning</item>
+        <item name="rf_color_surface_variant">@color/surface_variant</item>
+        <item name="rf_color_surface_warm">@color/surface_warm</item>
+        <item name="rf_color_warning_container">@color/warning_container</item>
+        <item name="rf_drawable_bg_app_icon_tile">@drawable/bg_app_icon_tile</item>
+        <item name="rf_drawable_bg_bottom_bar">@drawable/bg_bottom_bar</item>
+        <item name="rf_drawable_bg_button_dashed">@drawable/bg_button_dashed</item>
+        <item name="rf_drawable_bg_card_white">@drawable/bg_card_white</item>
+        <item name="rf_drawable_bg_chip_warning">@drawable/bg_chip_warning</item>
+        <item name="rf_drawable_bg_circle_active">@drawable/bg_circle_active</item>
+        <item name="rf_drawable_bg_circle_inactive">@drawable/bg_circle_inactive</item>
+        <item name="rf_drawable_bg_circle_paused">@drawable/bg_circle_paused</item>
+        <item name="rf_drawable_bg_drawer">@drawable/bg_drawer</item>
+        <item name="rf_drawable_bg_field">@drawable/bg_field</item>
+        <item name="rf_drawable_bg_icon_12">@drawable/bg_icon_12</item>
+        <item name="rf_drawable_bg_icon_18">@drawable/bg_icon_18</item>
+        <item name="rf_drawable_bg_icon_tile">@drawable/bg_icon_tile</item>
+        <item name="rf_drawable_bg_info_box">@drawable/bg_info_box</item>
+        <item name="rf_drawable_bg_interruption_icon">@drawable/bg_interruption_icon</item>
+        <item name="rf_drawable_bg_sample_row">@drawable/bg_sample_row</item>
+        <item name="rf_drawable_bg_search">@drawable/bg_search</item>
+        <item name="rf_drawable_bg_segment">@drawable/bg_segment</item>
+        <item name="rf_drawable_bg_state_active">@drawable/bg_state_active</item>
+        <item name="rf_drawable_bg_state_inactive">@drawable/bg_state_inactive</item>
+        <item name="rf_drawable_bg_state_paused">@drawable/bg_state_paused</item>
+        <item name="rf_drawable_bg_status_dot">@drawable/bg_status_dot</item>
+        <item name="rf_drawable_bg_step_number">@drawable/bg_step_number</item>
+        <item name="rf_drawable_ic_flag">@drawable/ic_flag</item>
+        <item name="rf_drawable_ic_flag_light">@drawable/ic_flag_light</item>
+        <item name="rf_drawable_ic_flag_state">@drawable/ic_flag_state</item>
+        <item name="rf_drawable_ic_legend_closed">@drawable/ic_legend_closed</item>
+        <item name="rf_drawable_ic_legend_snoozed">@drawable/ic_legend_snoozed</item>
+        <item name="rf_drawable_sel_check">@drawable/sel_check</item>
+        <item name="rf_k_cardRadiusDp">20</item>
+        <item name="rf_k_cardStroke">@color/line</item>
+        <item name="rf_k_cardStrokeDp">1</item>
+        <item name="rf_k_chartBarRadiusDp">6</item>
+        <item name="rf_k_progressDone">@color/ink</item>
+        <item name="rf_k_progressTodo">@color/line</item>
+        <item name="rf_k_sheetSurface">@color/surface_warm</item>
+        <item name="rf_k_statusMissing">@color/status_warning</item>
+        <item name="rf_site_activity_about_licenseLink">@style/Site.activity_about_licenseLink</item>
+        <item name="rf_site_activity_about_n10">@style/Site.activity_about_n10</item>
+        <item name="rf_site_activity_about_n6">@style/Site.activity_about_n6</item>
+        <item name="rf_site_activity_about_sourceLink">@style/Site.activity_about_sourceLink</item>
+        <item name="rf_site_activity_app_stats_appName">@style/Site.activity_app_stats_appName</item>
+        <item name="rf_site_activity_app_stats_headline">@style/Site.activity_app_stats_headline</item>
+        <item name="rf_site_activity_app_stats_metricClosed">@style/Site.activity_app_stats_metricClosed</item>
+        <item name="rf_site_activity_app_stats_metricOpened">@style/Site.activity_app_stats_metricOpened</item>
+        <item name="rf_site_activity_app_stats_metricSnoozed">@style/Site.activity_app_stats_metricSnoozed</item>
+        <item name="rf_site_activity_app_stats_n25">@style/Site.activity_app_stats_n25</item>
+        <item name="rf_site_activity_app_stats_n28">@style/Site.activity_app_stats_n28</item>
+        <item name="rf_site_activity_app_stats_n31">@style/Site.activity_app_stats_n31</item>
+        <item name="rf_site_activity_app_stats_rangeCaption">@style/Site.activity_app_stats_rangeCaption</item>
+        <item name="rf_site_activity_home_activateText">@style/Site.activity_home_activateText</item>
+        <item name="rf_site_activity_home_avoidedCard">@style/Site.activity_home_avoidedCard</item>
+        <item name="rf_site_activity_home_avoidedLabel">@style/Site.activity_home_avoidedLabel</item>
+        <item name="rf_site_activity_home_avoidedValue">@style/Site.activity_home_avoidedValue</item>
+        <item name="rf_site_activity_home_btnPause">@style/Site.activity_home_btnPause</item>
+        <item name="rf_site_activity_home_btnResume">@style/Site.activity_home_btnResume</item>
+        <item name="rf_site_activity_home_n12">@style/Site.activity_home_n12</item>
+        <item name="rf_site_activity_home_n13">@style/Site.activity_home_n13</item>
+        <item name="rf_site_activity_home_n22">@style/Site.activity_home_n22</item>
+        <item name="rf_site_activity_home_n32">@style/Site.activity_home_n32</item>
+        <item name="rf_site_activity_home_n7">@style/Site.activity_home_n7</item>
+        <item name="rf_site_activity_home_topAppCard">@style/Site.activity_home_topAppCard</item>
+        <item name="rf_site_activity_home_topAppName">@style/Site.activity_home_topAppName</item>
+        <item name="rf_site_activity_home_topIssueBar">@style/Site.activity_home_topIssueBar</item>
+        <item name="rf_site_activity_home_topIssueCard">@style/Site.activity_home_topIssueCard</item>
+        <item name="rf_site_activity_home_topIssueName">@style/Site.activity_home_topIssueName</item>
+        <item name="rf_site_activity_interstitial_btnBack">@style/Site.activity_interstitial_btnBack</item>
+        <item name="rf_site_activity_interstitial_btnContinue">@style/Site.activity_interstitial_btnContinue</item>
+        <item name="rf_site_activity_interstitial_btnPause">@style/Site.activity_interstitial_btnPause</item>
+        <item name="rf_site_activity_interstitial_problems">@style/Site.activity_interstitial_problems</item>
+        <item name="rf_site_activity_interstitial_question">@style/Site.activity_interstitial_question</item>
+        <item name="rf_site_activity_interstitial_title">@style/Site.activity_interstitial_title</item>
+        <item name="rf_site_activity_onboarding_n20">@style/Site.activity_onboarding_n20</item>
+        <item name="rf_site_activity_onboarding_permission_n24">@style/Site.activity_onboarding_permission_n24</item>
+        <item name="rf_site_activity_problem_detail_n14">@style/Site.activity_problem_detail_n14</item>
+        <item name="rf_site_activity_problems_manager_newProblem">@style/Site.activity_problems_manager_newProblem</item>
+        <item name="rf_site_activity_stats_summaryProgress">@style/Site.activity_stats_summaryProgress</item>
+        <item name="rf_site_activity_stats_summaryValue">@style/Site.activity_stats_summaryValue</item>
+        <item name="rf_site_item_detail_choice_choice">@style/Site.item_detail_choice_choice</item>
+        <item name="rf_site_item_detail_header_appName">@style/Site.item_detail_header_appName</item>
+        <item name="rf_site_item_manager_theme_themeTitle">@style/Site.item_manager_theme_themeTitle</item>
+        <item name="rf_site_item_onboarding_header_n2">@style/Site.item_onboarding_header_n2</item>
+        <item name="rf_site_sheet_apps_btnConfirm">@style/Site.sheet_apps_btnConfirm</item>
+        <item name="rf_site_sheet_edit_problem_btnConfirm">@style/Site.sheet_edit_problem_btnConfirm</item>
+        <item name="rf_site_sheet_new_problem_btnConfirm">@style/Site.sheet_new_problem_btnConfirm</item>
+        <item name="rf_site_sheet_new_problem_n11">@style/Site.sheet_new_problem_n11</item>
+        <item name="rf_site_sheet_options_btnCancel">@style/Site.sheet_options_btnCancel</item>
+        <item name="rf_site_sheet_options_btnConfirm">@style/Site.sheet_options_btnConfirm</item>
+        <item name="rf_site_view_bottom_nav_bottomNav">@style/Site.view_bottom_nav_bottomNav</item>
+        <item name="rf_site_view_bottom_nav_n1">@style/Site.view_bottom_nav_n1</item>
+        <item name="rf_site_view_drawer_n3">@style/Site.view_drawer_n3</item>
+        <item name="rf_site_view_onboarding_topbar_topbarName">@style/Site.view_onboarding_topbar_topbarName</item>
+        <item name="rf_style_TextAppearance_Conscience_NavActive">@style/TextAppearance.Conscience.NavActive</item>
+        <item name="rf_style_TextAppearance_Conscience_NavInactive">@style/TextAppearance.Conscience.NavInactive</item>
+        <item name="rf_style_Widget_Conscience_BigButton">@style/Widget.Conscience.BigButton</item>
+        <item name="rf_style_Widget_Conscience_Divider">@style/Widget.Conscience.Divider</item>
+        <item name="rf_style_Widget_Conscience_Divider_Inset">@style/Widget.Conscience.Divider.Inset</item>
+        <item name="rf_style_Widget_Conscience_FilterChip">@style/Widget.Conscience.FilterChip</item>
+        <item name="rf_style_Widget_Conscience_HeaderButton">@style/Widget.Conscience.HeaderButton</item>
+        <item name="rf_style_Widget_Conscience_HeaderButton_Large">@style/Widget.Conscience.HeaderButton.Large</item>
+        <item name="rf_style_Widget_Conscience_HeaderButton_Tinted">@style/Widget.Conscience.HeaderButton.Tinted</item>
+        <item name="rf_style_Widget_Conscience_NavIndicator">@style/Widget.Conscience.NavIndicator</item>
+        <item name="rf_style_Widget_Conscience_ScreenTitle">@style/Widget.Conscience.ScreenTitle</item>
+        <item name="rf_style_Widget_Conscience_ScreenTitle_Hero">@style/Widget.Conscience.ScreenTitle.Hero</item>
+        <item name="rf_style_Widget_Conscience_ScreenTitle_Large">@style/Widget.Conscience.ScreenTitle.Large</item>
+        <item name="rf_style_Widget_Conscience_SegmentItem">@style/Widget.Conscience.SegmentItem</item>
+        <item name="rf_style_Widget_Conscience_SettingsCard">@style/Widget.Conscience.SettingsCard</item>
+        <item name="rf_style_Widget_Conscience_SettingsDivider">@style/Widget.Conscience.SettingsDivider</item>
+        <item name="rf_style_Widget_Conscience_SettingsSection">@style/Widget.Conscience.SettingsSection</item>
+        <item name="rf_style_Widget_Conscience_SheetCancelButton">@style/Widget.Conscience.SheetCancelButton</item>
+        <item name="rf_style_Widget_Conscience_SheetHandle">@style/Widget.Conscience.SheetHandle</item>
+    </style>
+    <style name="Site.activity_about_n6" parent="Widget.Conscience.SettingsCard">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_about_licenseLink" parent="">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Site.activity_about_n10" parent="Widget.Conscience.SettingsCard">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_about_sourceLink" parent="">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Site.activity_app_stats_appName" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Site.activity_app_stats_rangeCaption" parent="">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="Site.activity_app_stats_headline" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_app_stats_n25" parent="">
+        <item name="android:background">@drawable/bg_card_white</item>
+    </style>
+    <style name="Site.activity_app_stats_metricClosed" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_app_stats_n28" parent="">
+        <item name="android:background">@drawable/bg_card_white</item>
+    </style>
+    <style name="Site.activity_app_stats_metricOpened" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_app_stats_n31" parent="">
+        <item name="android:background">@drawable/bg_card_white</item>
+    </style>
+    <style name="Site.activity_app_stats_metricSnoozed" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_home_n7" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_home_n12" parent="">
+    </style>
+    <style name="Site.activity_home_n13" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_home_btnPause" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">28dp</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+    <style name="Site.activity_home_n22" parent="">
+    </style>
+    <style name="Site.activity_home_btnResume" parent="">
+        <item name="cornerRadius">28dp</item>
+    </style>
+    <style name="Site.activity_home_n32" parent="">
+    </style>
+    <style name="Site.activity_home_activateText" parent="">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Site.activity_home_avoidedCard" parent="">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_home_avoidedValue" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="Site.activity_home_avoidedLabel" parent="">
+    </style>
+    <style name="Site.activity_home_topAppCard" parent="">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_home_topAppName" parent="">
+    </style>
+    <style name="Site.activity_home_topIssueCard" parent="">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_home_topIssueName" parent="">
+    </style>
+    <style name="Site.activity_home_topIssueBar" parent="">
+        <item name="indicatorColor">@color/ink</item>
+        <item name="trackColor">@color/chart_grid</item>
+        <item name="trackCornerRadius">3dp</item>
+    </style>
+    <style name="Site.activity_interstitial_title" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque_extrabold</item>
+    </style>
+    <style name="Site.activity_interstitial_problems" parent="">
+    </style>
+    <style name="Site.activity_interstitial_question" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_interstitial_btnContinue" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">28dp</item>
+        <item name="strokeColor">@color/interruption_outline</item>
+        <item name="strokeWidth">1.5dp</item>
+    </style>
+    <style name="Site.activity_interstitial_btnBack" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/interruption_text</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textColor">@color/interruption_background</item>
+    </style>
+    <style name="Site.activity_interstitial_btnPause" parent="">
+    </style>
+    <style name="Site.activity_onboarding_n20" parent="">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_onboarding_permission_n24" parent="">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_problem_detail_n14" parent="Widget.Conscience.SettingsCard">
+        <item name="android:background">@drawable/bg_note_card</item>
+    </style>
+    <style name="Site.activity_problems_manager_newProblem" parent="">
+        <item name="elevation">2dp</item>
+    </style>
+    <style name="Site.activity_stats_summaryValue" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.activity_stats_summaryProgress" parent="">
+        <item name="indicatorColor">@color/ink</item>
+        <item name="trackColor">@color/chart_grid</item>
+        <item name="trackCornerRadius">4dp</item>
+    </style>
+    <style name="Site.item_detail_choice_choice" parent="">
+        <item name="android:fontFamily">@font/inter_medium</item>
+    </style>
+    <style name="Site.item_detail_header_appName" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Site.item_manager_theme_themeTitle" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.item_onboarding_header_n2" parent="Widget.Conscience.ScreenTitle.Hero">
+        <item name="lineHeight">38dp</item>
+    </style>
+    <style name="Site.sheet_apps_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+    </style>
+    <style name="Site.sheet_edit_problem_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+    </style>
+    <style name="Site.sheet_new_problem_n11" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+    </style>
+    <style name="Site.sheet_new_problem_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+    </style>
+    <style name="Site.sheet_options_btnCancel" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="cornerRadius">28dp</item>
+        <item name="strokeColor">@color/outline</item>
+    </style>
+    <style name="Site.sheet_options_btnConfirm" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+    </style>
+    <style name="Site.view_bottom_nav_n1" parent="Widget.Conscience.Divider">
+    </style>
+    <style name="Site.view_bottom_nav_bottomNav" parent="">
+        <item name="android:background">?attr/colorSurface</item>
+    </style>
+    <style name="Site.view_drawer_n3" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+    <style name="Site.view_onboarding_topbar_topbarName" parent="">
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+    </style>
+</resources>

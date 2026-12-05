@@ -16,14 +16,14 @@
         android:paddingEnd="20dp">
 
         <ImageButton
-            style="@style/Widget.Conscience.HeaderButton.Tinted"
+            style="?attr/rf_style_Widget_Conscience_HeaderButton_Tinted"
             android:id="@+id/back"
             android:layout_width="44dp"
             android:contentDescription="@string/back"
             android:src="@drawable/ic_arrow_back" />
 
         <app.redflag.ui.common.HeadingTextView
-            style="@style/Widget.Conscience.ScreenTitle"
+            style="?attr/rf_style_Widget_Conscience_ScreenTitle"
             android:layout_width="wrap_content"
             android:layout_marginStart="4dp"
             android:text="@string/settings_title" />
@@ -43,12 +43,12 @@
 
             <!-- Interruption -->
             <app.redflag.ui.common.HeadingTextView
-                style="@style/Widget.Conscience.SettingsSection"
+                style="?attr/rf_style_Widget_Conscience_SettingsSection"
                 android:text="@string/settings_section_interruption" />
 
             <LinearLayout
                 android:id="@+id/cardInterruption"
-                style="@style/Widget.Conscience.SettingsCard">
+                style="?attr/rf_style_Widget_Conscience_SettingsCard">
 
                 <include
                     android:id="@+id/rowPause"
@@ -57,12 +57,12 @@
 
             <!-- Display -->
             <app.redflag.ui.common.HeadingTextView
-                style="@style/Widget.Conscience.SettingsSection"
+                style="?attr/rf_style_Widget_Conscience_SettingsSection"
                 android:text="@string/settings_section_display" />
 
             <LinearLayout
                 android:id="@+id/cardDisplay"
-                style="@style/Widget.Conscience.SettingsCard">
+                style="?attr/rf_style_Widget_Conscience_SettingsCard">
 
                 <include
                     android:id="@+id/rowAppearance"
@@ -71,18 +71,18 @@
 
             <!-- Applications -->
             <app.redflag.ui.common.HeadingTextView
-                style="@style/Widget.Conscience.SettingsSection"
+                style="?attr/rf_style_Widget_Conscience_SettingsSection"
                 android:text="@string/settings_section_apps" />
 
             <LinearLayout
                 android:id="@+id/cardApps"
-                style="@style/Widget.Conscience.SettingsCard">
+                style="?attr/rf_style_Widget_Conscience_SettingsCard">
 
                 <include
                     android:id="@+id/rowList"
                     layout="@layout/item_setting_row" />
 
-                <View style="@style/Widget.Conscience.SettingsDivider" />
+                <View style="?attr/rf_style_Widget_Conscience_SettingsDivider" />
 
                 <include
                     android:id="@+id/rowPermissions"
@@ -98,24 +98,24 @@
                 android:visibility="gone">
 
                 <app.redflag.ui.common.HeadingTextView
-                    style="@style/Widget.Conscience.SettingsSection"
+                    style="?attr/rf_style_Widget_Conscience_SettingsSection"
                     android:text="@string/settings_section_debug" />
 
                 <LinearLayout
                     android:id="@+id/cardDebug"
-                    style="@style/Widget.Conscience.SettingsCard">
+                    style="?attr/rf_style_Widget_Conscience_SettingsCard">
 
                     <include
                         android:id="@+id/rowOnboarding"
                         layout="@layout/item_setting_switch_row" />
 
-                    <View style="@style/Widget.Conscience.SettingsDivider" />
+                    <View style="?attr/rf_style_Widget_Conscience_SettingsDivider" />
 
                     <include
                         android:id="@+id/rowSampleData"
                         layout="@layout/item_setting_row" />
 
-                    <View style="@style/Widget.Conscience.SettingsDivider" />
+                    <View style="?attr/rf_style_Widget_Conscience_SettingsDivider" />
 
                     <include
                         android:id="@+id/rowReset"

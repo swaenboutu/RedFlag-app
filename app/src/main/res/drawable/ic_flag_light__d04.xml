@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Red Flag glyph for the light screens of the app: forest pole, dark coral flag. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="23dp"
+    android:viewportWidth="71"
+    android:viewportHeight="81">
+    <path
+        android:fillColor="@color/interruption_flag_pole__d04"
+        android:pathData="M9.5,0h0a9.5,9.5 0 0 1 9.5,9.5v62a9.5,9.5 0 0 1 -9.5,9.5h0a9.5,9.5 0 0 1 -9.5,-9.5v-62a9.5,9.5 0 0 1 9.5,-9.5z" />
+    <path
+        android:fillColor="@color/interruption_flag_head__d04"
+        android:pathData="M39,0h23a9,9 0 0 1 9,9v29a9,9 0 0 1 -9,9h-23a9,9 0 0 1 -9,-9v-29a9,9 0 0 1 9,-9z" />
+</vector>

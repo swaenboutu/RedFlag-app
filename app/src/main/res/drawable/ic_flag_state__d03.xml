@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The flag of the logo, drawn for the state card of the home screen (pole and head follow the card colors). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="23dp"
+    android:viewportWidth="20"
+    android:viewportHeight="23">
+    <path
+        android:fillColor="@color/state_card_text__d03"
+        android:pathData="M0,0h5v23h-5z" />
+    <path
+        android:fillColor="@color/state_card_flag__d03"
+        android:pathData="M8,1.5h11v10h-11z" />
+</vector>

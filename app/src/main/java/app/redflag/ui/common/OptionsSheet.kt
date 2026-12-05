@@ -27,7 +27,7 @@ abstract class AppSheet : BottomSheetDialogFragment() {
         val dialog = dialog as? com.google.android.material.bottomsheet.BottomSheetDialog ?: return
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.surface_warm))
+            ColorStateList.valueOf(requireContext().themeColor(R.attr.rf_k_sheetSurface))
         heightFraction?.let { fraction ->
             dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)?.let { sheet ->
                 sheet.layoutParams = sheet.layoutParams.apply { height = (resources.displayMetrics.heightPixels * fraction).toInt() }

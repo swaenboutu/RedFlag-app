@@ -16,14 +16,14 @@
         android:orientation="horizontal">
 
         <ImageButton
-            style="@style/Widget.Conscience.HeaderButton"
+            style="?attr/rf_style_Widget_Conscience_HeaderButton"
             android:id="@+id/menuButton"
             android:layout_width="44dp"
             android:contentDescription="@string/menu_open"
             android:src="@drawable/ic_menu" />
 
         <app.redflag.ui.common.HeadingTextView
-            style="@style/Widget.Conscience.ScreenTitle"
+            style="?attr/rf_style_Widget_Conscience_ScreenTitle"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_marginStart="4dp"
@@ -56,6 +56,7 @@
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+            style="?attr/rf_site_activity_problems_manager_newProblem"
             android:id="@+id/newProblem"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -64,12 +65,11 @@
             android:layout_marginBottom="16dp"
             android:fontFamily="@font/inter_semibold"
             android:text="@string/action_create_issue"
-            android:textColor="@color/on_primary_fill"
+            android:textColor="?attr/rf_color_on_primary_fill"
             android:textStyle="bold"
-            app:backgroundTint="@color/primary_fill"
-            app:elevation="2dp"
+            app:backgroundTint="?attr/rf_color_primary_fill"
             app:icon="@drawable/ic_plus"
-            app:iconTint="@color/on_primary_fill" />
+            app:iconTint="?attr/rf_color_on_primary_fill" />
     </FrameLayout>
 
     <include

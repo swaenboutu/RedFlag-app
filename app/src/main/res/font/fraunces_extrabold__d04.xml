@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fraunces heavier instance, for the very large titles. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/fraunces_w800__d04"
+        android:fontStyle="normal"
+        android:fontWeight="800" />
+</font-family>
