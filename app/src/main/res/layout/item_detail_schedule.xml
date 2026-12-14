@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/figtree_semibold"
         android:paddingHorizontal="20dp"
-        android:paddingTop="6dp"
+        android:paddingTop="16dp"
         android:paddingBottom="10dp"
         android:text="@string/schedule_heading"
         android:textColor="?attr/colorOnSurface"

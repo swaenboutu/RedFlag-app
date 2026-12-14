@@ -16,7 +16,6 @@ import app.redflag.databinding.ItemDetailInfoBinding
 import app.redflag.databinding.ItemDetailScheduleBinding
 import app.redflag.databinding.ItemDetailSectionBinding
 import app.redflag.databinding.ItemManagerThemeBinding
-import app.redflag.ui.common.CARD_GAP_DP
 import app.redflag.ui.common.applyCard
 import app.redflag.ui.common.bindIssueChoice
 import app.redflag.ui.common.formatBlockingHours
@@ -102,7 +101,7 @@ class AppDetailAdapter(
             context.getString(R.string.schedule_follows_default, formatBlockingHours(context, row.default))
         }
         scheduleCard.setOnClickListener { onScheduleClick(row) }
-        scheduleCard.applyCard(roundTop = true, roundBottom = true, gapAfterDp = CARD_GAP_DP)
+        scheduleCard.applyCard(roundTop = true, roundBottom = true, gapAfterDp = 0) // the issues heading below has its own space
     }
 
     private fun bindInfo(binding: ItemDetailInfoBinding, row: DetailRow.Info) = with(binding) {

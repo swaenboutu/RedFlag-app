@@ -155,14 +155,14 @@ class ProblemViewModelsTest {
     }
 
     @Test
-    fun appDetailShowsTheBlockingHoursBeforeTheClosingSentenceButNotOnTheWelcomeTour() = run {
+    fun appDetailShowsTheBlockingHoursAtTheTopButNotOnTheWelcomeTour() = run {
         env.repository.linkProblem("app.a", "Alpha", fomo)
         val args = mapOf(AppDetailArgs.PACKAGE to "app.a", AppDetailArgs.LABEL to "Alpha")
         val vm = env.viewModel(args) { AppDetailViewModel(env.container, it) }
 
         val rows = vm.rows.await { it.any { r -> r is DetailRow.Schedule } }
-        assertTrue("just before the closing sentence", rows[rows.lastIndex - 1] is DetailRow.Schedule)
-        assertNull("all day by default", (rows[rows.lastIndex - 1] as DetailRow.Schedule).schedule)
+        assertTrue("at the top, right under the app's name", rows[1] is DetailRow.Schedule)
+        assertNull("no choice of its own at first", (rows[1] as DetailRow.Schedule).schedule)
 
         env.repository.setBlockingSchedule("app.a", 22 * 60, 7 * 60)
         val limited = vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().schedule != null }

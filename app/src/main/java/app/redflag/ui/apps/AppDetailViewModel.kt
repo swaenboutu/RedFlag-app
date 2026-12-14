@@ -112,9 +112,9 @@ class AppDetailViewModel(
 
     val rows: StateFlow<List<DetailRow>> = combine(issueRows, repository.blockingSchedules, settings.defaultBlockingHours) { rows, schedules, default ->
         if (!withSchedule) return@combine rows
-        // Just before the closing sentence, once the issues are chosen.
+        // At the top, right under the app's name, before the issues.
         val schedule = DetailRow.Schedule(packageName, appName, schedules[packageName], default)
-        rows.dropLast(1) + schedule + rows.last()
+        rows.take(1) + schedule + rows.drop(1)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun toggleSection(id: Int) = expanded.update { if (id in it) it - id else it + id }
