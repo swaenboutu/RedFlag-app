@@ -15,6 +15,7 @@ class AppRepository(private val db: AppDatabase) {
     private val overrides get() = db.catalogOverrideDao()
     private val events get() = db.choiceEventDao()
     private val months get() = db.choiceMonthDao()
+    private val schedules get() = db.blockingScheduleDao()
 
     val monitoredApps: Flow<List<MonitoredAppWithProblems>> get() = apps.observeAll()
     val customProblems: Flow<List<CustomProblem>> get() = custom.observeAll().map { list -> list.sortedWith(compareBy(alphabetical()) { it.label }) }
@@ -114,6 +115,17 @@ class AppRepository(private val db: AppDatabase) {
         apps.unlink(packageName, ref.id)
 
     suspend fun snooze(packageName: String, until: Long) = apps.snooze(packageName, until)
+
+    /** The apps whose interruption hours are limited, by package; an app missing here is interrupted all day. */
+    val blockingSchedules: Flow<Map<String, BlockingSchedule>>
+        get() = schedules.observeAll().map { list -> list.associateBy { it.packageName } }
+
+    /** Interrupts [packageName] only from [startMinute] to [endMinute] (minutes since midnight, may go past midnight). */
+    suspend fun setBlockingSchedule(packageName: String, startMinute: Int, endMinute: Int) =
+        schedules.upsert(BlockingSchedule(packageName, startMinute, endMinute))
+
+    /** Interrupts [packageName] all day again (the default). */
+    suspend fun clearBlockingSchedule(packageName: String) = schedules.delete(packageName)
 
     /** Debug: adds answers as they are (fake data, see [SampleData]). */
     suspend fun addChoices(choices: List<ChoiceEvent>) = events.insertAll(choices)

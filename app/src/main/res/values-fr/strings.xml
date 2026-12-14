@@ -22,6 +22,20 @@
         <item quantity="many">À chaque lancement de %1$s, vous verrez ces %2$d enjeux avant d’ouvrir l’app.</item>
     </plurals>
     <string name="app_detail_info_none">%1$s s’ouvrira normalement, sans rappel.</string>
+    <string name="schedule_heading">Quand vous demander ?</string>
+    <string name="schedule_title">Plage de blocage</string>
+    <string name="schedule_all_day">Toute la journée</string>
+    <string name="schedule_range">De %1$s à %2$s</string>
+    <string name="schedule_range_overnight">De %1$s à %2$s le lendemain</string>
+    <string name="schedule_sheet_subtitle">Choisissez quand %1$s affiche son rappel. Le reste du temps, elle s’ouvre normalement.</string>
+    <string name="schedule_option_all_day">Toute la journée</string>
+    <string name="schedule_option_all_day_hint">À chaque ouverture de l’app</string>
+    <string name="schedule_option_range">Seulement à certaines heures</string>
+    <string name="schedule_option_range_hint">Par exemple le soir, ou pendant le travail</string>
+    <string name="schedule_start">Début</string>
+    <string name="schedule_end">Fin</string>
+    <string name="schedule_overnight">Se termine le lendemain</string>
+    <string name="schedule_same_times">Le début et la fin doivent être différents.</string>
     <string name="problems_none">Aucun enjeu</string>
 
     <string name="save">Enregistrer</string>

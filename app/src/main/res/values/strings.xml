@@ -20,6 +20,20 @@
         <item quantity="other">Every time you open %1$s, you will see these %2$d issues before the app opens.</item>
     </plurals>
     <string name="app_detail_info_none">%1$s will open normally, with no reminder.</string>
+    <string name="schedule_heading">When should it ask?</string>
+    <string name="schedule_title">Blocking hours</string>
+    <string name="schedule_all_day">All day</string>
+    <string name="schedule_range">From %1$s to %2$s</string>
+    <string name="schedule_range_overnight">From %1$s to %2$s the next day</string>
+    <string name="schedule_sheet_subtitle">Choose when %1$s should show its reminder. The rest of the time, it opens normally.</string>
+    <string name="schedule_option_all_day">All day</string>
+    <string name="schedule_option_all_day_hint">Every time the app opens</string>
+    <string name="schedule_option_range">Only during some hours</string>
+    <string name="schedule_option_range_hint">For example in the evening, or during work hours</string>
+    <string name="schedule_start">Start</string>
+    <string name="schedule_end">End</string>
+    <string name="schedule_overnight">Ends the next day</string>
+    <string name="schedule_same_times">The start and the end must be different.</string>
     <string name="problems_none">No issues</string>
 
     <string name="save">Save</string>

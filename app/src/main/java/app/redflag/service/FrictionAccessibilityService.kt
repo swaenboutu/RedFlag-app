@@ -8,13 +8,16 @@ import android.content.IntentFilter
 import android.view.accessibility.AccessibilityEvent
 import android.view.inputmethod.InputMethodManager
 import app.redflag.container
+import app.redflag.data.BlockingSchedule
 import app.redflag.data.MonitoredAppWithProblems
+import app.redflag.data.isBlockingAt
 import app.redflag.ui.interruption.InterstitialActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import java.time.LocalTime
 
 /**
  * Détecte uniquement le nom du paquet qui passe au premier plan (canRetrieveWindowContent=false :
@@ -25,6 +28,10 @@ class FrictionAccessibilityService : AccessibilityService() {
 
     @Volatile
     private var monitored: Map<String, MonitoredAppWithProblems> = emptyMap()
+
+    /** The apps interrupted only during some hours; the others are interrupted all day. */
+    @Volatile
+    private var schedules: Map<String, BlockingSchedule> = emptyMap()
 
     /** Écran éteint : tous les « Oui » sont oubliés, l'app redemandera à la reprise. */
     private val screenOff = object : BroadcastReceiver() {
@@ -56,6 +63,9 @@ class FrictionAccessibilityService : AccessibilityService() {
                 monitored = list.associateBy { it.app.packageName }
             }
         }
+        scope.launch {
+            container.repository.blockingSchedules.collect { schedules = it }
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -68,6 +78,8 @@ class FrictionAccessibilityService : AccessibilityService() {
         // After a "No", the launcher coming to the foreground tells that the user is elsewhere: opening the app again must ask.
         gate.otherAppInForeground(pkg)
         val target = monitored[pkg] ?: return
+        // Outside the hours chosen for this app, it opens normally.
+        if (!schedules[pkg].isBlockingAt(LocalTime.now())) return
 
         if (gate.isDeclineGuarded(pkg)) return
         if (gate.isAllowed(pkg) || target.app.snoozedUntil > System.currentTimeMillis()) return

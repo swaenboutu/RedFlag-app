@@ -29,7 +29,7 @@ class MigrationTest {
         FrameworkSQLiteOpenHelperFactory(),
     )
 
-    private val all = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
+    private val all = arrayOf(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
 
     private fun SupportSQLiteDatabase.insert(table: String, vararg values: Pair<String, Any?>) {
         val cv = ContentValues()
@@ -63,7 +63,7 @@ class MigrationTest {
     fun migrateFromVersion1KeepsEveryUserData() {
         helper.createDatabase(name, 1).apply { fillV1(); close() }
 
-        val db = helper.runMigrationsAndValidate(name, 9, true, *all)
+        val db = helper.runMigrationsAndValidate(name, 10, true, *all)
 
         assertEquals(2, db.count("monitored_apps"))
         assertEquals(3, db.count("problems"))
@@ -213,10 +213,23 @@ class MigrationTest {
     }
 
     @Test
+    fun migrationTo10KeepsTheAppsAndInterruptsThemAllDay() {
+        helper.createDatabase(name, 9).apply {
+            insert("monitored_apps", "packageName" to "app.a", "appName" to "App A", "snoozedUntil" to 0L)
+            close()
+        }
+
+        val db = helper.runMigrationsAndValidate(name, 10, true, MIGRATION_9_10)
+
+        assertEquals(1, db.count("monitored_apps"))
+        assertEquals("no limited hours: every app is interrupted all day, as before", 0, db.count("blocking_schedules"))
+    }
+
+    @Test
     fun everyVersionCanBeMigratedToTheCurrentOne() {
-        for (from in 1..8) {
+        for (from in 1..9) {
             helper.createDatabase("$name-$from", from).close()
-            val db = helper.runMigrationsAndValidate("$name-$from", 9, true, *all)
+            val db = helper.runMigrationsAndValidate("$name-$from", 10, true, *all)
             assertEquals("depuis la version $from", 0, db.count("monitored_apps"))
             db.close()
         }
@@ -225,7 +238,7 @@ class MigrationTest {
     @Test
     fun migratedDatabaseIsUsableByTheRealDatabaseClass() {
         helper.createDatabase(name, 1).apply { fillV1(); close() }
-        helper.runMigrationsAndValidate(name, 9, true, *all).close()
+        helper.runMigrationsAndValidate(name, 10, true, *all).close()
 
         val db = androidx.room.Room.databaseBuilder(
             InstrumentationRegistry.getInstrumentation().targetContext, AppDatabase::class.java, name,

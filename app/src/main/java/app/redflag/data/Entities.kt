@@ -19,6 +19,18 @@ data class MonitoredApp(
 )
 
 /**
+ * The hours during which an app is interrupted, when the user chose to limit them; no row = interrupted all day (the default).
+ * [startMinute] and [endMinute] are minutes since midnight; the range can go past midnight (22:00 to 07:00). See [isBlockingAt].
+ * Kept apart from [MonitoredApp] so that the choice survives unlinking every issue then linking one again.
+ */
+@Entity(tableName = "blocking_schedules")
+data class BlockingSchedule(
+    @PrimaryKey val packageName: String,
+    val startMinute: Int,
+    val endMinute: Int,
+)
+
+/**
  * Une problématique associée à une app. [problemId] est son identifiant, le même pour toutes : la clé d'une entrée du
  * catalogue (`fomo`, traduite à l'affichage) ou l'identifiant d'une problématique personnalisée (`custom:…`, voir [CustomProblem]).
  */

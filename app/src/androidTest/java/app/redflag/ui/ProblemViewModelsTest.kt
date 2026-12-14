@@ -153,4 +153,28 @@ class ProblemViewModelsTest {
         vm.rows.await { (it.first() as DetailRow.Header).count == 0 }
         assertNull("sans problématique, l'app sort de la surveillance", env.repository.find("app.a"))
     }
+
+    @Test
+    fun appDetailShowsTheBlockingHoursBeforeTheClosingSentenceButNotOnTheWelcomeTour() = run {
+        env.repository.linkProblem("app.a", "Alpha", fomo)
+        val args = mapOf(AppDetailArgs.PACKAGE to "app.a", AppDetailArgs.LABEL to "Alpha")
+        val vm = env.viewModel(args) { AppDetailViewModel(env.container, it) }
+
+        val rows = vm.rows.await { it.any { r -> r is DetailRow.Schedule } }
+        assertTrue("just before the closing sentence", rows[rows.lastIndex - 1] is DetailRow.Schedule)
+        assertNull("all day by default", (rows[rows.lastIndex - 1] as DetailRow.Schedule).schedule)
+
+        env.repository.setBlockingSchedule("app.a", 22 * 60, 7 * 60)
+        val limited = vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().schedule != null }
+        val schedule = limited.filterIsInstance<DetailRow.Schedule>().single().schedule!!
+        assertEquals(22 * 60, schedule.startMinute)
+        assertEquals(7 * 60, schedule.endMinute)
+
+        env.repository.clearBlockingSchedule("app.a")
+        vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().schedule == null }
+
+        val tour = env.viewModel(args) { AppDetailViewModel(env.container, it, withSchedule = false) }
+        val tourRows = tour.rows.await { it.any { r -> r is DetailRow.Choice } }
+        assertTrue("the welcome tour only asks for the issues", tourRows.none { it is DetailRow.Schedule })
+    }
 }

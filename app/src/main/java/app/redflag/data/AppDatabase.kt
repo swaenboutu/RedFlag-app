@@ -14,8 +14,9 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         Favorite::class,
         ChoiceEvent::class,
         ChoiceMonth::class,
+        BlockingSchedule::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -25,6 +26,17 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun catalogOverrideDao(): CatalogOverrideDao
     abstract fun choiceEventDao(): ChoiceEventDao
     abstract fun choiceMonthDao(): ChoiceMonthDao
+    abstract fun blockingScheduleDao(): BlockingScheduleDao
+}
+
+/** v10 : the hours during which an app is interrupted, when the user limited them. Empty at first: every app all day, as before. */
+val MIGRATION_9_10 = object : Migration(9, 10) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `blocking_schedules` (`packageName` TEXT NOT NULL, `startMinute` INTEGER NOT NULL, " +
+                "`endMinute` INTEGER NOT NULL, PRIMARY KEY(`packageName`))",
+        )
+    }
 }
 
 /**

@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
  * « Passer » ramènent à la liste des applications.
  */
 class OnboardingAppDetailActivity : AppCompatActivity() {
-    private val viewModel: AppDetailViewModel by screenViewModel { c, _, h -> AppDetailViewModel(c, h) }
+    private val viewModel: AppDetailViewModel by screenViewModel { c, _, h -> AppDetailViewModel(c, h, withSchedule = false) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
