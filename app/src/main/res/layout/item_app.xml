@@ -46,7 +46,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:fontFamily="@font/inter_semibold"
+                android:fontFamily="@font/figtree_semibold"
                 android:maxLines="1"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="15sp" />

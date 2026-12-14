@@ -26,6 +26,8 @@ object BottomNav {
      * toucher l'onglet ramène alors à la liste de l'onglet, au lieu de ne rien faire.
      */
     fun setup(activity: Activity, nav: NavigationBarView, current: Int, isTabRoot: Boolean = true) {
+        // Duotone icons: each icon carries its own colors (ink, and the coral of the flag for the selected tab), so no tint.
+        nav.itemIconTintList = null
         select(nav, current)
         extendIntoGestureArea(activity, nav)
         nav.setOnItemSelectedListener { item ->

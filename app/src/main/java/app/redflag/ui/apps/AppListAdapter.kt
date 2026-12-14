@@ -68,7 +68,7 @@ class AppListAdapter(
         this.text = text
         background = androidx.core.content.ContextCompat.getDrawable(context, R.drawable.bg_chip_warning)
         setTextColor(androidx.core.content.ContextCompat.getColor(context, R.color.on_warning_container))
-        typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.inter_medium)
+        typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.figtree_medium)
         setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f)
         gravity = android.view.Gravity.CENTER
         setPadding(8.dp(parent), 0, 8.dp(parent), 0)

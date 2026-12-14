@@ -5,6 +5,8 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
 import android.graphics.drawable.Drawable
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 data class InstalledApp(val packageName: String, val label: String, val icon: Drawable)
 
@@ -22,10 +24,40 @@ class InstalledAppsProvider(private val context: Context, private val icons: App
         alwaysInclude: Set<String> = emptySet(),
     ): List<InstalledApp> {
         val pm = context.packageManager
+        dropStaleNames()
         return launchable(hideSystemApps, alwaysInclude).map {
-            val icon = it.loadIcon(pm)
-            icons?.put(it.activityInfo.packageName, icon)
-            InstalledApp(it.activityInfo.packageName, it.loadLabel(pm).toString(), icon)
+            val packageName = it.activityInfo.packageName
+            // An app updated while no screen was listening to the changes (the accessibility service keeps the process alive for
+            // weeks): its install folder changed, the icon and the name kept from before are read again.
+            val stamp = it.activityInfo.applicationInfo.sourceDir.orEmpty()
+            if (stamps.put(packageName, stamp).let { old -> old != null && old != stamp }) forget(packageName)
+            val icon = icons?.getOrLoad(packageName) { it.loadIcon(pm) } ?: it.loadIcon(pm)
+            InstalledApp(packageName, labels.getOrPut(packageName) { it.loadLabel(pm).toString() }, icon)
+        }
+    }
+
+    /** The app was installed, removed or updated: its icon and name may have changed, they are read again next time. */
+    fun forget(packageName: String) {
+        labels.remove(packageName)
+        icons?.forget(packageName)
+    }
+
+    /**
+     * The names of the apps, kept like their icons ([AppIconCache]): reading them from the system for every app, each time the
+     * list is shown, made the "Apps" screen slow to fill. [stamps]: the install folder of each app when it was read.
+     */
+    private val labels = ConcurrentHashMap<String, String>()
+    private val stamps = ConcurrentHashMap<String, String>()
+
+    @Volatile
+    private var labelsLocale: Locale? = null
+
+    /** The names depend on the language: they are read again when it changes. */
+    private fun dropStaleNames() {
+        val locale = context.resources.configuration.locales[0]
+        if (locale != labelsLocale) {
+            labels.clear()
+            labelsLocale = locale
         }
     }
 

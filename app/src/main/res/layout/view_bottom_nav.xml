@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Barre de navigation commune aux écrans principaux : Applications, Problématiques, Statistiques, Réglages. -->
+<!-- Barre de navigation commune aux écrans principaux : Accueil, Applications, Enjeux, Statistiques. Style « Duotone » : pas de pastille,
+     icônes en contour au repos, pleines avec un détail corail pour l'onglet actif (couleurs dans les icônes, sans teinte : voir BottomNav). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -20,7 +21,7 @@
         app:itemPaddingBottom="6dp"
         app:itemPaddingTop="6dp"
         app:itemActiveIndicatorStyle="@style/Widget.Conscience.NavIndicator"
-        app:itemIconTint="@color/nav_icon_tint"
+        app:itemIconSize="28dp"
         app:itemTextAppearanceActive="@style/TextAppearance.Conscience.NavActive"
         app:itemTextAppearanceInactive="@style/TextAppearance.Conscience.NavInactive"
         app:itemTextColor="@color/nav_label_tint"

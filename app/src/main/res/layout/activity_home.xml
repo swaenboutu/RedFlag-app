@@ -46,7 +46,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:fontFamily="@font/bricolage_grotesque"
+                    android:fontFamily="@font/figtree"
                     android:includeFontPadding="false"
                     android:text="@string/app_name"
                     android:textColor="?attr/colorOnSurface"
@@ -89,13 +89,13 @@
                             android:layout_height="wrap_content"
                             android:text="@string/home_label"
                             android:textColor="@color/state_card_text_muted"
-                            android:fontFamily="@font/inter_medium"
+                            android:fontFamily="@font/figtree_medium"
                             android:textSize="14sp" />
 
                         <app.redflag.ui.common.HeadingTextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/bricolage_grotesque"
+                            android:fontFamily="@font/figtree"
                             android:includeFontPadding="false"
                             android:text="@string/home_on"
                             android:textColor="@color/state_card_text"
@@ -133,12 +133,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="14dp"
-                    android:fontFamily="@font/inter_semibold"
+                    android:fontFamily="@font/figtree_semibold"
                     android:textStyle="bold"
                     android:text="@string/home_pause_action"
                     android:textColor="@color/state_card_text"
                     android:textSize="16sp"
-                    app:cornerRadius="28dp"
+                    app:cornerRadius="10dp"
                     app:icon="@drawable/ic_pause"
                     app:iconGravity="textStart"
                     app:iconTint="@color/state_card_text"
@@ -182,7 +182,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/home_label"
                             android:textColor="?attr/colorOnSurfaceVariant"
-                            android:fontFamily="@font/inter_medium"
+                            android:fontFamily="@font/figtree_medium"
                             android:textSize="14sp" />
 
                         <app.redflag.ui.common.HeadingTextView
@@ -220,11 +220,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
                     android:layout_marginTop="14dp"
-                    android:fontFamily="@font/inter_semibold"
+                    android:fontFamily="@font/figtree_semibold"
                     android:textStyle="bold"
                     android:text="@string/home_resume"
                     android:textSize="17sp"
-                    app:cornerRadius="28dp" />
+                    app:cornerRadius="10dp" />
             </LinearLayout>
         </FrameLayout>
 
@@ -263,7 +263,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/home_label"
                             android:textColor="?attr/colorOnSurfaceVariant"
-                            android:fontFamily="@font/inter_medium"
+                            android:fontFamily="@font/figtree_medium"
                             android:textSize="14sp" />
 
                         <app.redflag.ui.common.HeadingTextView
@@ -310,7 +310,7 @@
                         android:id="@+id/activateText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_semibold"
+                        android:fontFamily="@font/figtree_semibold"
                         android:textStyle="bold"
                         android:text="@string/home_inactive_action"
                         android:textColor="?attr/colorOnSurface"
@@ -343,7 +343,7 @@
                 android:id="@+id/avoidedValue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/bricolage_grotesque"
+                android:fontFamily="@font/figtree"
                 android:includeFontPadding="false"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="56sp"
@@ -361,7 +361,7 @@
                     android:id="@+id/avoidedLabel"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_semibold"
+                    android:fontFamily="@font/figtree_semibold"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="17sp" />
@@ -415,7 +415,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
-                    android:fontFamily="@font/inter_semibold"
+                    android:fontFamily="@font/figtree_semibold"
                     android:textStyle="bold"
                     android:maxLines="1"
                     android:textColor="?attr/colorOnSurface"
@@ -479,7 +479,7 @@
                     android:id="@+id/topIssueName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_semibold"
+                    android:fontFamily="@font/figtree_semibold"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="17sp" />

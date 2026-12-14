@@ -62,7 +62,7 @@
                         android:id="@+id/flagTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_semibold"
+                        android:fontFamily="@font/figtree_semibold"
                         android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="18sp" />
@@ -103,7 +103,7 @@
                         android:id="@+id/pauseTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_semibold"
+                        android:fontFamily="@font/figtree_semibold"
                         android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="18sp" />
@@ -144,7 +144,7 @@
                         android:id="@+id/decideTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_semibold"
+                        android:fontFamily="@font/figtree_semibold"
                         android:textStyle="bold"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="18sp" />
@@ -183,7 +183,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/inter_semibold"
+                        android:fontFamily="@font/figtree_semibold"
                         android:textStyle="bold"
                         android:text="@string/onboarding_welcome_private_title"
                         android:textColor="?attr/colorOnSurface"

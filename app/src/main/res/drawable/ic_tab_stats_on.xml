@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom bar, Statistics (bars), selected tab: solid ink with a coral detail (the coral of the flag). Colors are set here (no tint), they follow light/dark mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:pathData="M3 23H25V25H3V23ZM11 23V6C11 5.20435 11.3161 4.44129 11.8787 3.87868C12.4413 3.31607 13.2044 3 14 3C14.7956 3 15.5587 3.31607 16.1213 3.87868C16.6839 4.44129 17 5.20435 17 6V23H11ZM19 23V13C19 12.2044 19.3161 11.4413 19.8787 10.8787C20.4413 10.3161 21.2044 10 22 10C22.7956 10 23.5587 10.3161 24.1213 10.8787C24.6839 11.4413 25 12.2044 25 13V23H19Z"
+        android:fillColor="@color/nav_icon_active" />
+    <path
+        android:pathData="M3 23V17C3 16.2044 3.31607 15.4413 3.87868 14.8787C4.44129 14.3161 5.20435 14 6 14C6.79565 14 7.55871 14.3161 8.12132 14.8787C8.68393 15.4413 9 16.2044 9 17V23H3Z"
+        android:fillColor="@color/nav_label_active" />
+</vector>

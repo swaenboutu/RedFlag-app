@@ -22,7 +22,7 @@ data class ChartBar(val label: String, val blocked: Int, val bypassed: Int, val 
 
 /**
  * Stacked bar chart, drawn by hand (no library): the height of a bar is the number of attempts, and its three kinds of segment
- * say how each one ended. They are told apart by their look, not only by color: closed = solid navy, opened = hatched,
+ * say how each one ended. They are told apart by their look, not only by color: closed = solid ink, opened = hatched,
  * postponed = light slate with an outline.
  */
 class StackedBarChartView @JvmOverloads constructor(

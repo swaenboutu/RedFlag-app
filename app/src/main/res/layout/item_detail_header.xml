@@ -26,7 +26,7 @@
             android:id="@+id/appName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/bricolage_grotesque"
+            android:fontFamily="@font/figtree"
             android:includeFontPadding="false"
             android:textColor="?attr/colorOnSurface"
             android:textSize="24sp"

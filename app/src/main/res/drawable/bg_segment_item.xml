@@ -3,7 +3,7 @@
     <item android:state_selected="true">
         <shape android:shape="rectangle">
             <solid android:color="@color/filter_selected" />
-            <corners android:radius="24dp" />
+            <corners android:radius="8dp" />
         </shape>
     </item>
     <item>

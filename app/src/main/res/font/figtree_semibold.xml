@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Inter weight 500 (buttons, labels); textStyle="bold" uses the 700 file. -->
+<!-- Figtree weight 600 (app names, secondary buttons); textStyle="bold" uses the 700 file. -->
 <font-family xmlns:android="http://schemas.android.com/apk/res/android">
     <font
-        android:font="@font/inter_w500"
+        android:font="@font/figtree_w600"
         android:fontStyle="normal"
-        android:fontWeight="500" />
+        android:fontWeight="600" />
     <font
-        android:font="@font/inter_w700"
+        android:font="@font/figtree_w700"
         android:fontStyle="normal"
         android:fontWeight="700" />
 </font-family>

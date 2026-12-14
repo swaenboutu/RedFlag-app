@@ -56,10 +56,10 @@ class AppContainer(
 
     /**
      * Emits when an app is installed, removed or updated, for every screen at once; the system is only listened to while a screen
-     * listens. The icon of the app is forgotten first, so that an update that changes it shows the new one.
+     * listens. The icon and the name of the app are forgotten first, so that an update that changes them shows the new ones.
      */
     val appsChanged: SharedFlow<Unit> = packageEvents
-        .onEach { icons.forget(it) }
+        .onEach { installedApps.forget(it) }
         .map { }
         .shareIn(applicationScope, SharingStarted.WhileSubscribed())
 
@@ -87,6 +87,19 @@ class AppContainer(
      * updated ([appsChanged]): nothing is read again just because a screen comes back.
      */
     fun installedAppsFlow(): Flow<List<InstalledApp>> = listing { hide, flagged -> installedApps.list(hide, alwaysInclude = flagged) }
+
+    /**
+     * Reads the list of apps once in the background, so that the icons and names are in memory before the "Apps" tab is opened:
+     * the first opening is then as quick as the next ones. Called by the Home screen; once is enough for the life of the process.
+     */
+    fun warmUpInstalledApps() {
+        if (warmedUp) return
+        warmedUp = true
+        applicationScope.launch(Dispatchers.IO) { installedApps.list(settings.hideSystemApps.value) }
+    }
+
+    @Volatile
+    private var warmedUp = false
 
     /** The number of apps [installedAppsFlow] lists, without loading their icons (for the statistics). */
     fun installedAppsCountFlow(): Flow<Int> = listing { hide, flagged -> installedApps.count(hide, alwaysInclude = flagged) }

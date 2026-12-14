@@ -52,6 +52,8 @@ class HomeActivity : AppCompatActivity() {
         setContentView(binding.root)
         BottomNav.setup(this, binding.bottomBar.bottomNav, R.id.nav_home)
         AppDrawer.setup(this, binding.menuButton)
+        // The icons and names of the apps are read now, in the background: the "Apps" tab then opens with its list at once.
+        container.warmUpInstalledApps()
         binding.activateText.underline()
 
         binding.btnPause.setOnClickListener { PauseSheet.show(this) }

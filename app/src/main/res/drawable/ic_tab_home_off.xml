@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom bar, Home (house with the logo: pole cut out, coral flag as the door), tab at rest: outline in the secondary ink. Colors are set here (no tint), they follow light/dark mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:pathData="M4 12.9C3.99953 12.6062 4.06379 12.3159 4.18824 12.0497C4.31268 11.7836 4.49424 11.5481 4.72 11.36L12.72 4.66003C13.0794 4.36069 13.5323 4.19678 14 4.19678C14.4677 4.19678 14.9206 4.36069 15.28 4.66003L23.28 11.36C23.5058 11.5481 23.6873 11.7836 23.8118 12.0497C23.9362 12.3159 24.0005 12.6062 24 12.9V22C24 22.5305 23.7893 23.0392 23.4142 23.4142C23.0391 23.7893 22.5304 24 22 24H6C5.46957 24 4.96086 23.7893 4.58579 23.4142C4.21072 23.0392 4 22.5305 4 22V12.9Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/nav_inactive"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M10.45 14.2002V24.0002"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/nav_inactive"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M18.08 12.8999H13.9C13.5134 12.8999 13.2 13.2133 13.2 13.5999V18.7699C13.2 19.1565 13.5134 19.4699 13.9 19.4699H18.08C18.4666 19.4699 18.78 19.1565 18.78 18.7699V13.5999C18.78 13.2133 18.4666 12.8999 18.08 12.8999Z"
+        android:fillColor="@color/nav_inactive" />
+</vector>

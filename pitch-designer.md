@@ -46,8 +46,8 @@ d'accessibilité d'Android. L'app est utilisée par petites touches, souvent deb
   **version monochrome** pour les icônes thématiques d'Android 13+, et la même icône carrée pour iOS (1024 × 1024, sans
   transparence).
 - **Une courte charte** : palette (avec rôles et contrastes), typographies, usage du logo (zone de protection, fonds interdits),
-  ton des illustrations ou des pictogrammes s'il y en a. Les polices actuelles sont **Bricolage Grotesque** (titres) et **Inter**
-  (textes), toutes deux libres (SIL OFL) ; elles sont modifiables si vous avez mieux, à condition de rester libres de droits.
+  ton des illustrations ou des pictogrammes s'il y en a. Les polices actuelles sont **Figtree** (titres et textes) et **Bricolage
+  Grotesque** (libellés de la barre de navigation), toutes deux libres (SIL OFL) ; elles sont modifiables si vous avez mieux, à condition de rester libres de droits.
 
 ### 2. Le design de l'application
 Une quinzaine d'écrans, déjà réalisés en code, à reprendre, simplifier ou refondre. Les captures sont dans

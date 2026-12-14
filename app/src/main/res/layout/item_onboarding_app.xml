@@ -40,7 +40,7 @@
             android:layout_weight="1"
             android:button="@drawable/sel_check"
             android:ellipsize="end"
-            android:fontFamily="@font/inter_medium"
+            android:fontFamily="@font/figtree_medium"
             android:gravity="left|center_vertical"
             android:layoutDirection="rtl"
             android:maxLines="1"

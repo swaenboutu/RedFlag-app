@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Brand colors (cream, navy ink, coral accents), light or dark with the phone: every color goes through the tokens of colors.xml. -->
+    <!-- Brand colors ("Paper" palette: paper page, graphite ink, coral flag), light or dark with the phone: every color goes through the tokens of colors.xml. -->
     <style name="Theme.Conscience" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_fill</item>
         <item name="colorOnPrimary">@color/on_primary_fill</item>
@@ -27,8 +27,8 @@
         <item name="colorOnSurfaceVariant">@color/ink_secondary</item>
         <item name="colorOutlineVariant">@color/line</item>
 
-        <item name="android:fontFamily">@font/inter</item>
-        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="fontFamily">@font/figtree</item>
 
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Conscience.DisplayLarge</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.Conscience.DisplayMedium</item>
@@ -47,11 +47,11 @@
         <item name="textAppearanceLabelSmall">@style/TextAppearance.Conscience.LabelSmall</item>
     </style>
 
-    <!-- Dialogs: our surface color instead of Material's default tint, rounded like the cards. -->
+    <!-- Dialogs: our surface color instead of Material's default tint, rounded like the cards (6 dp). -->
     <style name="ThemeOverlay.Conscience.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurfaceContainerHigh">@color/dialog_surface</item>
         <item name="colorSurface">@color/dialog_surface</item>
-        <item name="dialogCornerRadius">28dp</item>
+        <item name="dialogCornerRadius">6dp</item>
     </style>
 
     <!-- Bottom sheets (pause): the card color of the app instead of Material's tint. -->
@@ -61,6 +61,14 @@
     </style>
     <style name="Widget.Conscience.BottomSheet" parent="Widget.Material3.BottomSheet">
         <item name="backgroundTint">@color/surface_warm</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Conscience.Sheet</item>
+    </style>
+    <!-- Blocks (cards, sheets, dialogs) are rounded by 6 dp; buttons and fields by 10 dp. -->
+    <style name="ShapeAppearance.Conscience.Sheet" parent="">
+        <item name="cornerSizeTopLeft">6dp</item>
+        <item name="cornerSizeTopRight">6dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
     </style>
 
     <!-- Interruption screen: follows the phone's light/dark mode (colors in values and values-night). -->
@@ -86,7 +94,7 @@
         <item name="android:layout_marginTop">16dp</item>
         <item name="android:layout_marginEnd">20dp</item>
         <item name="android:layout_marginBottom">8dp</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
         <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
         <item name="android:textSize">14sp</item>
     </style>
@@ -112,7 +120,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">44dp</item>
         <item name="android:background">@drawable/bg_segment_item</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
         <item name="android:gravity">center</item>
         <item name="android:minWidth">56dp</item>
         <item name="android:paddingStart">14dp</item>
@@ -124,7 +132,7 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">30dp</item>
         <item name="android:background">@drawable/bg_filter_chip</item>
-        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingHorizontal">12dp</item>
         <item name="android:textColor">@color/filter_chip_text</item>
@@ -133,29 +141,32 @@
 
     <!-- Légende d'un graphique : une pastille colorée (drawableTint) et son libellé -->
 
-    <!-- Barre de navigation du bas -->
+    <!-- Barre de navigation du bas (style « Duotone ») : pas de pastille derrière l'onglet actif, libellés en Bricolage Grotesque 12
+         (Medium au repos, Bold pour l'onglet actif). -->
     <style name="Widget.Conscience.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">@color/nav_indicator</item>
     </style>
     <style name="TextAppearance.Conscience.NavActive" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
     <style name="TextAppearance.Conscience.NavInactive" parent="TextAppearance.Material3.LabelMedium">
-        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/bricolage_grotesque</item>
         <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.01</item>
     </style>
 
     <!-- Styles shared by the layouts: each one replaces an attribute set repeated in several screens. -->
     <!-- Main button at the bottom of the welcome steps. -->
     <style name="Widget.Conscience.BigButton" parent="">
         <item name="android:layout_height">52dp</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:textSize">18sp</item>
-        <item name="cornerRadius">26dp</item>
+        <item name="cornerRadius">10dp</item>
     </style>
     <!-- Thin separating line. -->
     <style name="Widget.Conscience.Divider" parent="">
@@ -190,7 +201,7 @@
     <!-- Title of a screen, next to its back or menu button. -->
     <style name="Widget.Conscience.ScreenTitle" parent="">
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:fontFamily">@font/figtree</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textStyle">bold</item>
@@ -199,7 +210,7 @@
     <!-- Very large title: the first welcome screen, the state card of the Home screen. -->
     <style name="Widget.Conscience.ScreenTitle.Hero">
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:fontFamily">@font/figtree</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textStyle">bold</item>
@@ -208,7 +219,7 @@
     <!-- Title of a welcome step or of a bottom sheet. -->
     <style name="Widget.Conscience.ScreenTitle.Large">
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:fontFamily">@font/bricolage_grotesque</item>
+        <item name="android:fontFamily">@font/figtree</item>
         <item name="android:includeFontPadding">false</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textStyle">bold</item>
@@ -218,7 +229,7 @@
     <style name="Widget.Conscience.SheetCancelButton" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_height">48dp</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
-        <item name="cornerRadius">28dp</item>
+        <item name="cornerRadius">10dp</item>
         <item name="strokeColor">@color/outline</item>
     </style>
     <!-- The small bar at the top of a bottom sheet. -->

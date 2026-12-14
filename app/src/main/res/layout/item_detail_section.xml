@@ -2,7 +2,7 @@
 <app.redflag.ui.common.HeadingTextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:fontFamily="@font/inter_semibold"
+    android:fontFamily="@font/figtree_semibold"
     android:paddingHorizontal="20dp"
     android:paddingTop="16dp"
     android:paddingBottom="10dp"

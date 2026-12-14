@@ -45,7 +45,7 @@
             android:background="?attr/selectableItemBackground"
             android:drawablePadding="4dp"
             android:drawableStart="@drawable/ic_close_small"
-            android:fontFamily="@font/inter_semibold"
+            android:fontFamily="@font/figtree_semibold"
             android:gravity="center_vertical"
             android:paddingStart="8dp"
             android:paddingEnd="4dp"

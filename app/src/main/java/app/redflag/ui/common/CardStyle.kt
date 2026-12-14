@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat
 import app.redflag.R
 import com.google.android.material.color.MaterialColors
 
-const val CARD_RADIUS_DP = 20
+const val CARD_RADIUS_DP = 6
 const val CARD_GAP_DP = 10
 
 /**

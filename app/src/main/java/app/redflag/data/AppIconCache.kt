@@ -28,6 +28,16 @@ class AppIconCache(private val context: Context) {
         return icon
     }
 
+    /**
+     * The icon of [packageName] from the cache, or read with [load] (then kept). The list of installed apps goes through here, so
+     * that opening the screen again does not read every icon from the system again (the slow part, all the more with the icon
+     * themes of some phones).
+     */
+    fun getOrLoad(packageName: String, load: () -> Drawable): Drawable {
+        cache[packageName]?.let { return it.newDrawable(context.resources) }
+        return load().also { put(packageName, it) }
+    }
+
     /** The app was installed, removed or updated: its icon may have changed, it is read again next time. */
     fun forget(packageName: String) {
         cache.remove(packageName)

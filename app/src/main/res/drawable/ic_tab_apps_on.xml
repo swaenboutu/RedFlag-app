@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom bar, Apps (four tiles), selected tab: solid ink with a coral detail (the coral of the flag). Colors are set here (no tint), they follow light/dark mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:pathData="M10 4H6C4.89543 4 4 4.89543 4 6V10C4 11.1046 4.89543 12 6 12H10C11.1046 12 12 11.1046 12 10V6C12 4.89543 11.1046 4 10 4Z"
+        android:fillColor="@color/nav_icon_active"
+        android:strokeColor="@color/nav_icon_active"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M10 16H6C4.89543 16 4 16.8954 4 18V22C4 23.1046 4.89543 24 6 24H10C11.1046 24 12 23.1046 12 22V18C12 16.8954 11.1046 16 10 16Z"
+        android:fillColor="@color/nav_icon_active"
+        android:strokeColor="@color/nav_icon_active"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M22 16H18C16.8954 16 16 16.8954 16 18V22C16 23.1046 16.8954 24 18 24H22C23.1046 24 24 23.1046 24 22V18C24 16.8954 23.1046 16 22 16Z"
+        android:fillColor="@color/nav_icon_active"
+        android:strokeColor="@color/nav_icon_active"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M20 13.5C23.0376 13.5 25.5 11.0376 25.5 8C25.5 4.96243 23.0376 2.5 20 2.5C16.9624 2.5 14.5 4.96243 14.5 8C14.5 11.0376 16.9624 13.5 20 13.5Z"
+        android:fillColor="@color/nav_label_active" />
+</vector>

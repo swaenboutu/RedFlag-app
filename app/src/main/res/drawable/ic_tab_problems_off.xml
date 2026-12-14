@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom bar, Issues (tag), tab at rest: outline in the secondary ink. Colors are set here (no tint), they follow light/dark mode. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="28dp"
+    android:viewportWidth="28"
+    android:viewportHeight="28">
+    <path
+        android:pathData="M8.625 3.96661L14.8362 5.28684C15.0944 5.34151 15.3392 5.44673 15.5566 5.59645C15.7739 5.74617 15.9595 5.93742 16.1025 6.15919L22.5417 16.0746C22.685 16.295 22.7834 16.5414 22.8314 16.7998C22.8794 17.0583 22.8759 17.3236 22.8213 17.5807C22.7666 17.8378 22.6618 18.0816 22.5129 18.2981C22.364 18.5147 22.1738 18.6998 21.9533 18.8428L14.4218 23.7338C14.2015 23.8771 13.9551 23.9755 13.6966 24.0235C13.4382 24.0714 13.1729 24.068 12.9158 24.0134C12.6587 23.9587 12.4149 23.8539 12.1984 23.705C11.9818 23.5561 11.7967 23.3659 11.6537 23.1454L5.21451 13.23C5.07012 13.009 4.97087 12.7617 4.92249 12.5023C4.87412 12.2429 4.87756 11.9764 4.93264 11.7183L6.25288 5.50708C6.36316 4.98824 6.67504 4.53445 7.1199 4.24556C7.56475 3.95666 8.10616 3.85632 8.625 3.96661Z"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/nav_inactive"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M9.74054 10.3582C10.6049 10.542 11.4545 9.99021 11.6382 9.12586C11.822 8.26152 11.2702 7.41189 10.4059 7.22817C9.54151 7.04444 8.69188 7.5962 8.50816 8.46054C8.32444 9.32489 8.87619 10.1745 9.74054 10.3582Z"
+        android:fillColor="@color/nav_inactive" />
+    <path
+        android:pathData="M10.0731 8.79297C8.28313 7.59463 6.41 6.78755 4.53687 5.98047"
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/nav_inactive"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

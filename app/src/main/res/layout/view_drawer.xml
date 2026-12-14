@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:fontFamily="@font/bricolage_grotesque"
+            android:fontFamily="@font/figtree"
             android:includeFontPadding="false"
             android:text="@string/app_name"
             android:textColor="?attr/colorOnSurface"

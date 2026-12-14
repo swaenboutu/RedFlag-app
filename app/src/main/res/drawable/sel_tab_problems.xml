@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon of the Issues (tag) tab of the bottom bar: solid with a coral detail when selected, outlined at rest. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_tab_problems_on" android:state_checked="true" />
+    <item android:drawable="@drawable/ic_tab_problems_off" />
+</selector>
