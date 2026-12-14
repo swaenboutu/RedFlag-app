@@ -153,4 +153,37 @@ class ProblemViewModelsTest {
         vm.rows.await { (it.first() as DetailRow.Header).count == 0 }
         assertNull("sans problématique, l'app sort de la surveillance", env.repository.find("app.a"))
     }
+
+    @Test
+    fun appDetailShowsTheBlockingHoursAtTheTopButNotOnTheWelcomeTour() = run {
+        env.repository.linkProblem("app.a", "Alpha", fomo)
+        val args = mapOf(AppDetailArgs.PACKAGE to "app.a", AppDetailArgs.LABEL to "Alpha")
+        val vm = env.viewModel(args) { AppDetailViewModel(env.container, it) }
+
+        val rows = vm.rows.await { it.any { r -> r is DetailRow.Schedule } }
+        assertTrue("at the top, right under the app's name", rows[1] is DetailRow.Schedule)
+        assertNull("no choice of its own at first", (rows[1] as DetailRow.Schedule).schedule)
+
+        env.repository.setBlockingSchedule("app.a", 22 * 60, 7 * 60)
+        val limited = vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().schedule != null }
+        val schedule = limited.filterIsInstance<DetailRow.Schedule>().single().schedule!!
+        assertEquals(22 * 60, schedule.startMinute)
+        assertEquals(7 * 60, schedule.endMinute)
+
+        env.repository.clearBlockingSchedule("app.a")
+        vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().schedule == null }
+
+        // Without its own choice, the app shows the default hours of the settings.
+        val night = app.redflag.data.BlockingHours(21 * 60, 6 * 60)
+        env.container.settings.setDefaultBlockingHours(night)
+        try {
+            vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().default == night }
+        } finally {
+            env.container.settings.setDefaultBlockingHours(null)
+        }
+
+        val tour = env.viewModel(args) { AppDetailViewModel(env.container, it, withSchedule = false) }
+        val tourRows = tour.rows.await { it.any { r -> r is DetailRow.Choice } }
+        assertTrue("the welcome tour only asks for the issues", tourRows.none { it is DetailRow.Schedule })
+    }
 }

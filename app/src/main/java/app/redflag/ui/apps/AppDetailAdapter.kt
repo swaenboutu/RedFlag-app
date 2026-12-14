@@ -9,12 +9,16 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import app.redflag.R
 import app.redflag.data.ProblemRef
+import app.redflag.data.hours
 import app.redflag.databinding.ItemDetailChoiceBinding
 import app.redflag.databinding.ItemDetailHeaderBinding
 import app.redflag.databinding.ItemDetailInfoBinding
+import app.redflag.databinding.ItemDetailScheduleBinding
 import app.redflag.databinding.ItemDetailSectionBinding
 import app.redflag.databinding.ItemManagerThemeBinding
+import app.redflag.ui.common.applyCard
 import app.redflag.ui.common.bindIssueChoice
+import app.redflag.ui.common.formatBlockingHours
 import app.redflag.ui.common.bindThemeCard
 import app.redflag.ui.common.themeIcon
 import app.redflag.ui.common.checkedSubtitle
@@ -23,6 +27,7 @@ import app.redflag.ui.common.iconOf
 class AppDetailAdapter(
     private val onThemeClick: (Int) -> Unit,
     private val onToggle: (ProblemRef, Boolean) -> Unit,
+    private val onScheduleClick: (DetailRow.Schedule) -> Unit = {},
 ) : ListAdapter<DetailRow, RecyclerView.ViewHolder>(Diff) {
 
     private class Holder<B : ViewBinding>(val binding: B) : RecyclerView.ViewHolder(binding.root)
@@ -32,6 +37,7 @@ class AppDetailAdapter(
         DetailRow.Section -> TYPE_SECTION
         is DetailRow.Theme -> TYPE_THEME
         is DetailRow.Choice -> TYPE_CHOICE
+        is DetailRow.Schedule -> TYPE_SCHEDULE
         is DetailRow.Info -> TYPE_INFO
     }
 
@@ -42,6 +48,7 @@ class AppDetailAdapter(
             TYPE_SECTION -> Holder(ItemDetailSectionBinding.inflate(inflater, parent, false))
             TYPE_THEME -> Holder(ItemManagerThemeBinding.inflate(inflater, parent, false))
             TYPE_CHOICE -> Holder(ItemDetailChoiceBinding.inflate(inflater, parent, false))
+            TYPE_SCHEDULE -> Holder(ItemDetailScheduleBinding.inflate(inflater, parent, false))
             else -> Holder(ItemDetailInfoBinding.inflate(inflater, parent, false))
         }
     }
@@ -53,6 +60,7 @@ class AppDetailAdapter(
             DetailRow.Section -> Unit
             is DetailRow.Theme -> bindTheme(binding as ItemManagerThemeBinding, row)
             is DetailRow.Choice -> bindChoice(binding as ItemDetailChoiceBinding, row)
+            is DetailRow.Schedule -> bindSchedule(binding as ItemDetailScheduleBinding, row)
             is DetailRow.Info -> bindInfo(binding as ItemDetailInfoBinding, row)
         }
     }
@@ -84,6 +92,18 @@ class AppDetailAdapter(
     private fun bindChoice(binding: ItemDetailChoiceBinding, row: DetailRow.Choice) =
         binding.bindIssueChoice(row.ref, row.override, row.checked, row.first, row.last, onToggle)
 
+    private fun bindSchedule(binding: ItemDetailScheduleBinding, row: DetailRow.Schedule) = with(binding) {
+        val context = root.context
+        val own = row.schedule
+        scheduleValue.text = if (own != null) {
+            formatBlockingHours(context, own.hours())
+        } else {
+            context.getString(R.string.schedule_follows_default, formatBlockingHours(context, row.default))
+        }
+        scheduleCard.setOnClickListener { onScheduleClick(row) }
+        scheduleCard.applyCard(roundTop = true, roundBottom = true, gapAfterDp = 0) // the issues heading below has its own space
+    }
+
     private fun bindInfo(binding: ItemDetailInfoBinding, row: DetailRow.Info) = with(binding) {
         info.text = if (row.count == 0) {
             root.context.getString(R.string.app_detail_info_none, row.appName)
@@ -97,6 +117,7 @@ class AppDetailAdapter(
             old is DetailRow.Header && new is DetailRow.Header -> true
             old is DetailRow.Theme && new is DetailRow.Theme -> old.id == new.id
             old is DetailRow.Choice && new is DetailRow.Choice -> old.sectionId == new.sectionId && old.ref == new.ref
+            old is DetailRow.Schedule && new is DetailRow.Schedule -> true
             old is DetailRow.Info && new is DetailRow.Info -> true
             else -> old == new
         }
@@ -110,5 +131,6 @@ class AppDetailAdapter(
         const val TYPE_THEME = 2
         const val TYPE_CHOICE = 3
         const val TYPE_INFO = 4
+        const val TYPE_SCHEDULE = 5
     }
 }

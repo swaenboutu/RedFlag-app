@@ -22,13 +22,15 @@ import app.redflag.databinding.ActivitySettingsBinding
 import app.redflag.databinding.ItemSettingRowBinding
 import app.redflag.service.isFrictionServiceEnabled
 import app.redflag.ui.common.AccessibilityDisclosureDialog
+import app.redflag.ui.apps.ScheduleSheet
+import app.redflag.ui.common.formatBlockingHoursShort
 import app.redflag.ui.common.formatPause
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Settings: appearance, "Don't ask again" duration, apps list, permissions, help. (The pause of the interruption is on the home screen.) */
+/** Settings: appearance, "Don't ask again" duration, default blocking hours, apps list, permissions, help. (The pause of the interruption is on the home screen.) */
 class SettingsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsBinding
     private val settings get() = container.settings
@@ -46,6 +48,7 @@ class SettingsActivity : AppCompatActivity() {
 
         setupRow(binding.rowAppearance, R.string.settings_appearance_title) { showAppearanceDialog() }
         setupRow(binding.rowPause, R.string.settings_pause_title, R.string.settings_pause_subtitle) { SnoozeSheet.show(this) }
+        setupRow(binding.rowSchedule, R.string.schedule_title, R.string.settings_schedule_subtitle) { ScheduleSheet.showDefault(this) }
         setupRow(binding.rowList, R.string.settings_list_title) { showListDialog() }
         setupRow(binding.rowPermissions, R.string.settings_permissions_title) {
             AccessibilityDisclosureDialog.show(this)
@@ -58,6 +61,11 @@ class SettingsActivity : AppCompatActivity() {
                     combine(settings.pauseMinutes, settings.hideSystemApps) { pause, hide -> pause to hide }.collect { (pause, hide) ->
                         binding.rowPause.value.text = formatPause(this@SettingsActivity, pause)
                         binding.rowList.value.text = getString(if (hide) R.string.list_no_system else R.string.list_all)
+                    }
+                }
+                launch {
+                    settings.defaultBlockingHours.collect {
+                        binding.rowSchedule.value.text = formatBlockingHoursShort(this@SettingsActivity, it)
                     }
                 }
                 launch { settings.appearance.collect { binding.rowAppearance.value.setText(appearanceLabel(it)) } }

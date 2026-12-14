@@ -63,6 +63,19 @@ abstract class MonitoredAppDao {
     }
 }
 
+/** The hours during which each app is interrupted, for the apps where the user limited them. */
+@Dao
+interface BlockingScheduleDao {
+    @Query("SELECT * FROM blocking_schedules")
+    fun observeAll(): Flow<List<BlockingSchedule>>
+
+    @Upsert
+    suspend fun upsert(schedule: BlockingSchedule)
+
+    @Query("DELETE FROM blocking_schedules WHERE packageName = :packageName")
+    suspend fun delete(packageName: String)
+}
+
 /** The issues created by the user. */
 @Dao
 interface CustomProblemDao {
