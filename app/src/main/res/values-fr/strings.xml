@@ -38,7 +38,6 @@
     <string name="schedule_same_times">Le début et la fin doivent être différents.</string>
     <string name="schedule_range_short">%1$s – %2$s</string>
     <string name="schedule_follows_default">%1$s (par défaut)</string>
-    <string name="schedule_option_default">Réglage par défaut</string>
     <string name="schedule_default_subtitle">Pour toutes les apps qui n’ont pas leur propre plage. Le reste du temps, elles s’ouvrent normalement.</string>
     <string name="settings_schedule_subtitle">Par défaut, pour toutes les apps</string>
     <string name="problems_none">Aucun enjeu</string>

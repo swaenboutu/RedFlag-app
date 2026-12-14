@@ -20,15 +20,14 @@ import app.redflag.data.hours
 import app.redflag.databinding.ItemSheetOptionBinding
 import app.redflag.databinding.SheetScheduleBinding
 import app.redflag.ui.common.AppSheet
-import app.redflag.ui.common.formatBlockingHours
 import app.redflag.ui.common.formatMinuteOfDay
 import kotlinx.coroutines.launch
 
 /**
- * Blocking hours, in two modes:
- * - for one app (opened from its page): follow the default setting, all day, or only from a start to an end;
- * - the default setting (opened from the settings), for every app without its own choice: all day, or from a start to an end.
- * A range may go past midnight. The choice and the times survive a rotation, as does an open time picker.
+ * Blocking hours, all day or only from a start to an end (which may go past midnight), in two modes:
+ * - for one app (opened from its page): an app without its own choice opens on the default setting, already selected;
+ * - the default setting (opened from the settings), for every app without its own choice.
+ * The choice and the times survive a rotation, as does an open time picker.
  */
 class ScheduleSheet : AppSheet() {
     /** Null in the settings: the sheet then edits the default hours. */
@@ -42,20 +41,17 @@ class ScheduleSheet : AppSheet() {
     private var rows: List<Pair<Choice, ItemSheetOptionBinding>> = emptyList()
     private var baseTypeface: Typeface? = null
 
-    private enum class Choice { DEFAULT, ALL_DAY, RANGE }
+    private enum class Choice { ALL_DAY, RANGE }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val args = requireArguments()
         val settings = requireContext().container.settings
         val default = settings.defaultBlockingHours.value
         val own = if (args.containsKey(ARG_START)) BlockingSchedule("", args.getInt(ARG_START), args.getInt(ARG_END)) else null
-        val current: BlockingHours? = if (forApp) own?.hours() else default
+        // An app without its own choice shows the default setting, already selected.
+        val current: BlockingHours? = if (own != null) own.hours() else default
 
-        val initial = when {
-            forApp && own == null -> Choice.DEFAULT
-            current == null -> Choice.ALL_DAY
-            else -> Choice.RANGE
-        }
+        val initial = if (current == null) Choice.ALL_DAY else Choice.RANGE
         // The times shown: the current ones, otherwise the default ones, otherwise a suggestion (the evening and the night).
         val shown = current ?: default
         choice = savedInstanceState?.getString(KEY_CHOICE)?.let(Choice::valueOf) ?: initial
@@ -70,11 +66,10 @@ class ScheduleSheet : AppSheet() {
             getString(R.string.schedule_default_subtitle)
         }
 
-        val options = buildList {
-            if (forApp) add(Triple(Choice.DEFAULT, getString(R.string.schedule_option_default), formatBlockingHours(requireContext(), default)))
-            add(Triple(Choice.ALL_DAY, getString(R.string.schedule_option_all_day), getString(R.string.schedule_option_all_day_hint)))
-            add(Triple(Choice.RANGE, getString(R.string.schedule_option_range), getString(R.string.schedule_option_range_hint)))
-        }
+        val options = listOf(
+            Triple(Choice.ALL_DAY, getString(R.string.schedule_option_all_day), getString(R.string.schedule_option_all_day_hint)),
+            Triple(Choice.RANGE, getString(R.string.schedule_option_range), getString(R.string.schedule_option_range_hint)),
+        )
         var baseTypeface: Typeface? = null
         rows = options.mapIndexed { index, (option, title, hint) ->
             val row = ItemSheetOptionBinding.inflate(inflater, binding.options, false)
@@ -156,7 +151,6 @@ class ScheduleSheet : AppSheet() {
             // The sheet closes at once: the save runs in the activity's scope, which outlives it.
             requireActivity().lifecycleScope.launch {
                 when (choice) {
-                    Choice.DEFAULT -> container.repository.clearBlockingSchedule(pkg)
                     Choice.ALL_DAY -> container.repository.setBlockingAllDay(pkg)
                     Choice.RANGE -> container.repository.setBlockingSchedule(pkg, hours.startMinute, hours.endMinute)
                 }
