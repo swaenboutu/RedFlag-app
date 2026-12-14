@@ -159,8 +159,8 @@ class ScheduleSheet : AppSheet() {
         private const val KEY_END = "end"
 
         /** Suggested range when the user limits the hours for the first time. */
-        private const val DEFAULT_START = 9 * 60
-        private const val DEFAULT_END = 18 * 60
+        private const val DEFAULT_START = 21 * 60
+        private const val DEFAULT_END = 6 * 60
 
         fun show(activity: FragmentActivity, packageName: String, appName: String, current: BlockingSchedule?) {
             val manager = activity.supportFragmentManager
