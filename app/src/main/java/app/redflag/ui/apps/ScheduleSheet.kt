@@ -14,59 +14,83 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import app.redflag.R
 import app.redflag.container
+import app.redflag.data.BlockingHours
 import app.redflag.data.BlockingSchedule
+import app.redflag.data.hours
 import app.redflag.databinding.ItemSheetOptionBinding
 import app.redflag.databinding.SheetScheduleBinding
 import app.redflag.ui.common.AppSheet
+import app.redflag.ui.common.formatBlockingHours
 import app.redflag.ui.common.formatMinuteOfDay
 import kotlinx.coroutines.launch
 
 /**
- * The hours during which an app is interrupted: all day (the default) or only from a start to an end, which may go past midnight.
- * The choice and the times survive a rotation, as does an open time picker.
+ * Blocking hours, in two modes:
+ * - for one app (opened from its page): follow the default setting, all day, or only from a start to an end;
+ * - the default setting (opened from the settings), for every app without its own choice: all day, or from a start to an end.
+ * A range may go past midnight. The choice and the times survive a rotation, as does an open time picker.
  */
 class ScheduleSheet : AppSheet() {
-    private val packageName get() = requireArguments().getString(ARG_PACKAGE)!!
-    private val appName get() = requireArguments().getString(ARG_NAME)!!
+    /** Null in the settings: the sheet then edits the default hours. */
+    private val packageName get() = requireArguments().getString(ARG_PACKAGE)
+    private val forApp get() = packageName != null
 
-    private var limited = false
-    private var start = DEFAULT_START
-    private var end = DEFAULT_END
+    private var choice = Choice.ALL_DAY
+    private var start = SUGGESTED_START
+    private var end = SUGGESTED_END
     private var binding: SheetScheduleBinding? = null
-    private var rows: List<ItemSheetOptionBinding> = emptyList()
+    private var rows: List<Pair<Choice, ItemSheetOptionBinding>> = emptyList()
     private var baseTypeface: Typeface? = null
+
+    private enum class Choice { DEFAULT, ALL_DAY, RANGE }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val args = requireArguments()
-        limited = savedInstanceState?.getBoolean(KEY_LIMITED) ?: args.containsKey(ARG_START)
-        start = savedInstanceState?.getInt(KEY_START) ?: args.getInt(ARG_START, DEFAULT_START)
-        end = savedInstanceState?.getInt(KEY_END) ?: args.getInt(ARG_END, DEFAULT_END)
+        val settings = requireContext().container.settings
+        val default = settings.defaultBlockingHours.value
+        val own = if (args.containsKey(ARG_START)) BlockingSchedule("", args.getInt(ARG_START), args.getInt(ARG_END)) else null
+        val current: BlockingHours? = if (forApp) own?.hours() else default
+
+        val initial = when {
+            forApp && own == null -> Choice.DEFAULT
+            current == null -> Choice.ALL_DAY
+            else -> Choice.RANGE
+        }
+        // The times shown: the current ones, otherwise the default ones, otherwise a suggestion (the evening and the night).
+        val shown = current ?: default
+        choice = savedInstanceState?.getString(KEY_CHOICE)?.let(Choice::valueOf) ?: initial
+        start = savedInstanceState?.getInt(KEY_START) ?: shown?.startMinute ?: SUGGESTED_START
+        end = savedInstanceState?.getInt(KEY_END) ?: shown?.endMinute ?: SUGGESTED_END
 
         val binding = SheetScheduleBinding.inflate(inflater, container, false)
         this.binding = binding
-        binding.subtitle.text = getString(R.string.schedule_sheet_subtitle, appName)
+        binding.subtitle.text = if (forApp) {
+            getString(R.string.schedule_sheet_subtitle, args.getString(ARG_NAME))
+        } else {
+            getString(R.string.schedule_default_subtitle)
+        }
 
-        val options = listOf(
-            R.string.schedule_option_all_day to R.string.schedule_option_all_day_hint,
-            R.string.schedule_option_range to R.string.schedule_option_range_hint,
-        )
+        val options = buildList {
+            if (forApp) add(Triple(Choice.DEFAULT, getString(R.string.schedule_option_default), formatBlockingHours(requireContext(), default)))
+            add(Triple(Choice.ALL_DAY, getString(R.string.schedule_option_all_day), getString(R.string.schedule_option_all_day_hint)))
+            add(Triple(Choice.RANGE, getString(R.string.schedule_option_range), getString(R.string.schedule_option_range_hint)))
+        }
         var baseTypeface: Typeface? = null
-        val rows = options.mapIndexed { index, (title, hint) ->
+        rows = options.mapIndexed { index, (option, title, hint) ->
             val row = ItemSheetOptionBinding.inflate(inflater, binding.options, false)
             row.divider.visibility = if (index == 0) View.GONE else View.VISIBLE
-            row.radio.isSaveEnabled = false // restored by the sheet itself, see KEY_LIMITED
-            row.title.setText(title)
+            row.radio.isSaveEnabled = false // restored by the sheet itself, see KEY_CHOICE
+            row.title.text = title
             if (baseTypeface == null) baseTypeface = row.title.typeface
-            row.hint.setText(hint)
+            row.hint.text = hint
             row.hint.visibility = View.VISIBLE
             row.row.setOnClickListener {
-                limited = index == 1
+                choice = option
                 refresh()
             }
             binding.options.addView(row.root)
-            row
+            option to row
         }
-        this.rows = rows
         this.baseTypeface = baseTypeface
 
         binding.btnStart.setOnClickListener { pickTime(TAG_START, start) }
@@ -97,11 +121,12 @@ class ScheduleSheet : AppSheet() {
 
     private fun refresh() {
         val binding = binding ?: return
-        rows.forEachIndexed { index, row ->
-            val checked = (index == 1) == limited
+        rows.forEach { (option, row) ->
+            val checked = option == choice
             row.radio.isChecked = checked
             row.title.setTypeface(baseTypeface, if (checked) Typeface.BOLD else Typeface.NORMAL)
         }
+        val limited = choice == Choice.RANGE
         val context = requireContext()
         binding.btnStart.text = formatMinuteOfDay(context, start)
         binding.btnEnd.text = formatMinuteOfDay(context, end)
@@ -121,21 +146,28 @@ class ScheduleSheet : AppSheet() {
     }
 
     private fun save() {
-        val repository = requireContext().container.repository
+        val container = requireContext().container
         val pkg = packageName
-        val limited = limited
-        val start = start
-        val end = end
-        // The sheet closes at once: the save runs in the activity's scope, which outlives it.
-        requireActivity().lifecycleScope.launch {
-            if (limited) repository.setBlockingSchedule(pkg, start, end) else repository.clearBlockingSchedule(pkg)
+        val choice = choice
+        val hours = BlockingHours(start, end)
+        if (pkg == null) {
+            container.settings.setDefaultBlockingHours(if (choice == Choice.RANGE) hours else null)
+        } else {
+            // The sheet closes at once: the save runs in the activity's scope, which outlives it.
+            requireActivity().lifecycleScope.launch {
+                when (choice) {
+                    Choice.DEFAULT -> container.repository.clearBlockingSchedule(pkg)
+                    Choice.ALL_DAY -> container.repository.setBlockingAllDay(pkg)
+                    Choice.RANGE -> container.repository.setBlockingSchedule(pkg, hours.startMinute, hours.endMinute)
+                }
+            }
         }
         dismiss()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBoolean(KEY_LIMITED, limited)
+        outState.putString(KEY_CHOICE, choice.name)
         outState.putInt(KEY_START, start)
         outState.putInt(KEY_END, end)
     }
@@ -154,25 +186,31 @@ class ScheduleSheet : AppSheet() {
         private const val ARG_NAME = "name"
         private const val ARG_START = "start"
         private const val ARG_END = "end"
-        private const val KEY_LIMITED = "limited"
+        private const val KEY_CHOICE = "choice"
         private const val KEY_START = "start"
         private const val KEY_END = "end"
 
-        /** Suggested range when the user limits the hours for the first time. */
-        private const val DEFAULT_START = 21 * 60
-        private const val DEFAULT_END = 6 * 60
+        /** Suggested range when no hours were chosen yet: the evening and the night. */
+        private const val SUGGESTED_START = 21 * 60
+        private const val SUGGESTED_END = 6 * 60
 
-        fun show(activity: FragmentActivity, packageName: String, appName: String, current: BlockingSchedule?) {
+        /** The hours of one app; [own] is its own choice, null when it follows the default setting. */
+        fun show(activity: FragmentActivity, packageName: String, appName: String, own: BlockingSchedule?) {
+            val args = bundleOf(ARG_PACKAGE to packageName, ARG_NAME to appName)
+            if (own != null) {
+                args.putInt(ARG_START, own.startMinute)
+                args.putInt(ARG_END, own.endMinute)
+            }
+            show(activity, args)
+        }
+
+        /** The default hours, for every app without its own choice (from the settings). */
+        fun showDefault(activity: FragmentActivity) = show(activity, Bundle())
+
+        private fun show(activity: FragmentActivity, args: Bundle) {
             val manager = activity.supportFragmentManager
             if (manager.findFragmentByTag(TAG) != null) return
-            ScheduleSheet().apply {
-                arguments = bundleOf(ARG_PACKAGE to packageName, ARG_NAME to appName).apply {
-                    if (current != null) {
-                        putInt(ARG_START, current.startMinute)
-                        putInt(ARG_END, current.endMinute)
-                    }
-                }
-            }.show(manager, TAG)
+            ScheduleSheet().apply { arguments = args }.show(manager, TAG)
         }
     }
 }

@@ -19,8 +19,9 @@ data class MonitoredApp(
 )
 
 /**
- * The hours during which an app is interrupted, when the user chose to limit them; no row = interrupted all day (the default).
- * [startMinute] and [endMinute] are minutes since midnight; the range can go past midnight (22:00 to 07:00). See [isBlockingAt].
+ * The app's own blocking hours, when the user chose them on its page; no row = the app follows the default hours of the settings.
+ * [startMinute] and [endMinute] are minutes since midnight; the range can go past midnight (22:00 to 07:00). The same start and
+ * end mean "All day" for this app, whatever the default (see [hours] and [effectiveHours]).
  * Kept apart from [MonitoredApp] so that the choice survives unlinking every issue then linking one again.
  */
 @Entity(tableName = "blocking_schedules")

@@ -173,6 +173,15 @@ class ProblemViewModelsTest {
         env.repository.clearBlockingSchedule("app.a")
         vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().schedule == null }
 
+        // Without its own choice, the app shows the default hours of the settings.
+        val night = app.redflag.data.BlockingHours(21 * 60, 6 * 60)
+        env.container.settings.setDefaultBlockingHours(night)
+        try {
+            vm.rows.await { r -> r.filterIsInstance<DetailRow.Schedule>().single().default == night }
+        } finally {
+            env.container.settings.setDefaultBlockingHours(null)
+        }
+
         val tour = env.viewModel(args) { AppDetailViewModel(env.container, it, withSchedule = false) }
         val tourRows = tour.rows.await { it.any { r -> r is DetailRow.Choice } }
         assertTrue("the welcome tour only asks for the issues", tourRows.none { it is DetailRow.Schedule })

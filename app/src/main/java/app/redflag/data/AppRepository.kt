@@ -116,7 +116,7 @@ class AppRepository(private val db: AppDatabase) {
 
     suspend fun snooze(packageName: String, until: Long) = apps.snooze(packageName, until)
 
-    /** The apps whose interruption hours are limited, by package; an app missing here is interrupted all day. */
+    /** The apps with their own blocking hours, by package; an app missing here follows the default hours of the settings. */
     val blockingSchedules: Flow<Map<String, BlockingSchedule>>
         get() = schedules.observeAll().map { list -> list.associateBy { it.packageName } }
 
@@ -124,7 +124,10 @@ class AppRepository(private val db: AppDatabase) {
     suspend fun setBlockingSchedule(packageName: String, startMinute: Int, endMinute: Int) =
         schedules.upsert(BlockingSchedule(packageName, startMinute, endMinute))
 
-    /** Interrupts [packageName] all day again (the default). */
+    /** Interrupts [packageName] all day, whatever the default hours of the settings. */
+    suspend fun setBlockingAllDay(packageName: String) = schedules.upsert(BlockingSchedule(packageName, 0, 0))
+
+    /** [packageName] follows the default hours of the settings again. */
     suspend fun clearBlockingSchedule(packageName: String) = schedules.delete(packageName)
 
     /** Debug: adds answers as they are (fake data, see [SampleData]). */

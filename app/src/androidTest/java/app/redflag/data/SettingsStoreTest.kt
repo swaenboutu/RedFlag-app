@@ -35,6 +35,17 @@ class SettingsStoreTest {
     }
 
     @Test
+    fun theDefaultBlockingHoursAreAllDayThenKept() {
+        assertEquals("all day at first", null, SettingsStore(context).defaultBlockingHours.value)
+
+        SettingsStore(context).setDefaultBlockingHours(BlockingHours(21 * 60, 6 * 60))
+        assertEquals(BlockingHours(21 * 60, 6 * 60), SettingsStore(context).defaultBlockingHours.value)
+
+        SettingsStore(context).setDefaultBlockingHours(null)
+        assertEquals(null, SettingsStore(context).defaultBlockingHours.value)
+    }
+
+    @Test
     fun aTimedDeactivationEndsByItself() {
         var time = 1_000_000L
         val settings = SettingsStore(context) { time }

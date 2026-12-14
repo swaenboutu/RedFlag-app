@@ -130,6 +130,34 @@ class SettingsStore(context: Context, private val now: () -> Long = System::curr
         return fallback
     }
 
+    private val _defaultBlockingHours = MutableStateFlow(readDefaultBlockingHours())
+
+    /**
+     * The blocking hours of the apps that have none of their own (chosen on the app's page): null = all day, the initial value.
+     */
+    val defaultBlockingHours: StateFlow<BlockingHours?> = _defaultBlockingHours
+
+    private fun readDefaultBlockingHours(): BlockingHours? {
+        val start = prefs.getInt(KEY_DEFAULT_HOURS_START, -1)
+        val end = prefs.getInt(KEY_DEFAULT_HOURS_END, -1)
+        if (start < 0 || end < 0 || start == end) return null
+        return BlockingHours(start, end)
+    }
+
+    /** [value] null = all day. */
+    fun setDefaultBlockingHours(value: BlockingHours?) {
+        prefs.edit {
+            if (value == null) {
+                remove(KEY_DEFAULT_HOURS_START)
+                remove(KEY_DEFAULT_HOURS_END)
+            } else {
+                putInt(KEY_DEFAULT_HOURS_START, value.startMinute)
+                putInt(KEY_DEFAULT_HOURS_END, value.endMinute)
+            }
+        }
+        _defaultBlockingHours.value = value
+    }
+
     fun setPauseMinutes(value: Int) {
         prefs.edit { putInt(KEY_PAUSE_MINUTES, value) }
         _pauseMinutes.value = value
@@ -177,6 +205,8 @@ class SettingsStore(context: Context, private val now: () -> Long = System::curr
         private const val KEY_ENABLED = "interception_enabled"
         private const val KEY_REENABLE_AT = "interception_reenable_at"
         private const val KEY_PAUSE_MINUTES = "pause_minutes"
+        private const val KEY_DEFAULT_HOURS_START = "default_hours_start"
+        private const val KEY_DEFAULT_HOURS_END = "default_hours_end"
         private const val KEY_HIDE_SYSTEM_APPS = "hide_system_apps"
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_ALWAYS_SHOW_ONBOARDING = "always_show_onboarding"

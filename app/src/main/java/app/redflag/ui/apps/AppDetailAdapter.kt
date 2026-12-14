@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewbinding.ViewBinding
 import app.redflag.R
 import app.redflag.data.ProblemRef
+import app.redflag.data.hours
 import app.redflag.databinding.ItemDetailChoiceBinding
 import app.redflag.databinding.ItemDetailHeaderBinding
 import app.redflag.databinding.ItemDetailInfoBinding
@@ -18,7 +19,7 @@ import app.redflag.databinding.ItemManagerThemeBinding
 import app.redflag.ui.common.CARD_GAP_DP
 import app.redflag.ui.common.applyCard
 import app.redflag.ui.common.bindIssueChoice
-import app.redflag.ui.common.formatMinuteOfDay
+import app.redflag.ui.common.formatBlockingHours
 import app.redflag.ui.common.bindThemeCard
 import app.redflag.ui.common.themeIcon
 import app.redflag.ui.common.checkedSubtitle
@@ -94,14 +95,11 @@ class AppDetailAdapter(
 
     private fun bindSchedule(binding: ItemDetailScheduleBinding, row: DetailRow.Schedule) = with(binding) {
         val context = root.context
-        val schedule = row.schedule
-        scheduleValue.text = when {
-            schedule == null || schedule.startMinute == schedule.endMinute -> context.getString(R.string.schedule_all_day)
-            else -> context.getString(
-                if (schedule.endMinute < schedule.startMinute) R.string.schedule_range_overnight else R.string.schedule_range,
-                formatMinuteOfDay(context, schedule.startMinute),
-                formatMinuteOfDay(context, schedule.endMinute),
-            )
+        val own = row.schedule
+        scheduleValue.text = if (own != null) {
+            formatBlockingHours(context, own.hours())
+        } else {
+            context.getString(R.string.schedule_follows_default, formatBlockingHours(context, row.default))
         }
         scheduleCard.setOnClickListener { onScheduleClick(row) }
         scheduleCard.applyCard(roundTop = true, roundBottom = true, gapAfterDp = CARD_GAP_DP)

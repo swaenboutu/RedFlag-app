@@ -10,6 +10,7 @@ import android.view.inputmethod.InputMethodManager
 import app.redflag.container
 import app.redflag.data.BlockingSchedule
 import app.redflag.data.MonitoredAppWithProblems
+import app.redflag.data.effectiveHours
 import app.redflag.data.isBlockingAt
 import app.redflag.ui.interruption.InterstitialActivity
 import kotlinx.coroutines.CoroutineScope
@@ -29,7 +30,7 @@ class FrictionAccessibilityService : AccessibilityService() {
     @Volatile
     private var monitored: Map<String, MonitoredAppWithProblems> = emptyMap()
 
-    /** The apps interrupted only during some hours; the others are interrupted all day. */
+    /** The apps with their own blocking hours; the others follow the default hours of the settings. */
     @Volatile
     private var schedules: Map<String, BlockingSchedule> = emptyMap()
 
@@ -78,8 +79,9 @@ class FrictionAccessibilityService : AccessibilityService() {
         // After a "No", the launcher coming to the foreground tells that the user is elsewhere: opening the app again must ask.
         gate.otherAppInForeground(pkg)
         val target = monitored[pkg] ?: return
-        // Outside the hours chosen for this app, it opens normally.
-        if (!schedules[pkg].isBlockingAt(LocalTime.now())) return
+        // Outside the hours chosen for this app (or, without its own choice, the default hours), it opens normally.
+        val hours = effectiveHours(schedules[pkg], container.settings.defaultBlockingHours.value)
+        if (!hours.isBlockingAt(LocalTime.now())) return
 
         if (gate.isDeclineGuarded(pkg)) return
         if (gate.isAllowed(pkg) || target.app.snoozedUntil > System.currentTimeMillis()) return

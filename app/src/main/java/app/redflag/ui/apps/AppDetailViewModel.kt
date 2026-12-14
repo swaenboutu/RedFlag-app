@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.redflag.AppContainer
 import app.redflag.R
+import app.redflag.data.BlockingHours
 import app.redflag.data.BlockingSchedule
 import app.redflag.data.ProblemCatalog
 import app.redflag.data.ProblemRef
@@ -41,8 +42,13 @@ sealed interface DetailRow {
         val last: Boolean,
     ) : DetailRow
 
-    /** The hours during which the app is interrupted; [schedule] null = all day. */
-    data class Schedule(val packageName: String, val appName: String, val schedule: BlockingSchedule?) : DetailRow
+    /** The app's blocking hours: [schedule] its own choice, null when it follows [default] (the settings; null = all day). */
+    data class Schedule(
+        val packageName: String,
+        val appName: String,
+        val schedule: BlockingSchedule?,
+        val default: BlockingHours?,
+    ) : DetailRow
 
     data class Info(val appName: String, val count: Int) : DetailRow
 }
@@ -58,6 +64,7 @@ class AppDetailViewModel(
     private val withSchedule: Boolean = true,
 ) : ViewModel() {
     private val repository = container.repository
+    private val settings = container.settings
     private val packageName: String = checkNotNull(handle[AppDetailArgs.PACKAGE])
     private val appName: String = handle[AppDetailArgs.LABEL] ?: packageName
 
@@ -103,10 +110,10 @@ class AppDetailViewModel(
         }
     }
 
-    val rows: StateFlow<List<DetailRow>> = combine(issueRows, repository.blockingSchedules) { rows, schedules ->
+    val rows: StateFlow<List<DetailRow>> = combine(issueRows, repository.blockingSchedules, settings.defaultBlockingHours) { rows, schedules, default ->
         if (!withSchedule) return@combine rows
         // Just before the closing sentence, once the issues are chosen.
-        val schedule = DetailRow.Schedule(packageName, appName, schedules[packageName])
+        val schedule = DetailRow.Schedule(packageName, appName, schedules[packageName], default)
         rows.dropLast(1) + schedule + rows.last()
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
