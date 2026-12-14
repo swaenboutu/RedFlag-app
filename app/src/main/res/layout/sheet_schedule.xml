@@ -30,6 +30,18 @@
         android:textSize="16sp"
         app:lineHeight="24dp" />
 
+    <!-- App page only, while the app has no choice of its own: where the preselected value comes from. -->
+    <TextView
+        android:id="@+id/defaultNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_info_box"
+        android:padding="12dp"
+        android:textColor="@color/on_warning_container"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/options"
         android:layout_width="match_parent"

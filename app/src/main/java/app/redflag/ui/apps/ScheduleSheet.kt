@@ -65,6 +65,10 @@ class ScheduleSheet : AppSheet() {
         } else {
             getString(R.string.schedule_default_subtitle)
         }
+        if (forApp && own == null) {
+            binding.defaultNote.setText(R.string.schedule_default_note)
+            binding.defaultNote.visibility = View.VISIBLE
+        }
 
         val options = listOf(
             Triple(Choice.ALL_DAY, getString(R.string.schedule_option_all_day), getString(R.string.schedule_option_all_day_hint)),

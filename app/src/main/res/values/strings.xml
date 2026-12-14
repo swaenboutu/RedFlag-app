@@ -37,6 +37,7 @@
     <string name="schedule_range_short">%1$s – %2$s</string>
     <string name="schedule_follows_default">%1$s (default)</string>
     <string name="schedule_default_subtitle">For every app without its own hours. The rest of the time, they open normally.</string>
+    <string name="schedule_default_note">Preselected: the default hours chosen in the Settings. Once saved, this choice applies to this app only.</string>
     <string name="settings_schedule_subtitle">Default, for every app</string>
     <string name="problems_none">No issues</string>
 
