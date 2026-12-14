@@ -1,5 +1,7 @@
 package app.redflag.ui.apps
 
+import android.app.Dialog
+import android.app.TimePickerDialog
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.format.DateFormat
@@ -7,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import app.redflag.R
@@ -16,8 +19,6 @@ import app.redflag.databinding.ItemSheetOptionBinding
 import app.redflag.databinding.SheetScheduleBinding
 import app.redflag.ui.common.AppSheet
 import app.redflag.ui.common.formatMinuteOfDay
-import com.google.android.material.timepicker.MaterialTimePicker
-import com.google.android.material.timepicker.TimeFormat
 import kotlinx.coroutines.launch
 
 /**
@@ -78,31 +79,20 @@ class ScheduleSheet : AppSheet() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // A picker left open across a rotation comes back without its listener.
-        (childFragmentManager.findFragmentByTag(TAG_START) as? MaterialTimePicker)?.let { listen(it, TAG_START) }
-        (childFragmentManager.findFragmentByTag(TAG_END) as? MaterialTimePicker)?.let { listen(it, TAG_END) }
-    }
-
-    private fun pickTime(tag: String, minuteOfDay: Int) {
-        if (childFragmentManager.findFragmentByTag(tag) != null) return
-        val picker = MaterialTimePicker.Builder()
-            .setTimeFormat(if (DateFormat.is24HourFormat(requireContext())) TimeFormat.CLOCK_24H else TimeFormat.CLOCK_12H)
-            .setHour(minuteOfDay / 60)
-            .setMinute(minuteOfDay % 60)
-            .setTitleText(if (tag == TAG_START) R.string.schedule_start else R.string.schedule_end)
-            .setPositiveButtonText(R.string.save)
-            .setNegativeButtonText(R.string.cancel)
-            .build()
-        listen(picker, tag)
-        picker.show(childFragmentManager, tag)
-    }
-
-    private fun listen(picker: MaterialTimePicker, tag: String) {
-        picker.addOnPositiveButtonClickListener {
-            val minute = picker.hour * 60 + picker.minute
-            if (tag == TAG_START) start = minute else end = minute
+        // The picker answers through a fragment result, so that it still reaches the sheet after a rotation.
+        childFragmentManager.setFragmentResultListener(TimePickerFragment.RESULT, viewLifecycleOwner) { _, result ->
+            val minute = result.getInt(TimePickerFragment.MINUTE)
+            if (result.getString(TimePickerFragment.TARGET) == TAG_START) start = minute else end = minute
             refresh()
         }
+    }
+
+    /** The system's own time picker (not Material's), in the phone's 12/24-hour format. */
+    private fun pickTime(tag: String, minuteOfDay: Int) {
+        if (childFragmentManager.findFragmentByTag(tag) != null) return
+        TimePickerFragment().apply {
+            arguments = bundleOf(TimePickerFragment.TARGET to tag, TimePickerFragment.MINUTE to minuteOfDay)
+        }.show(childFragmentManager, tag)
     }
 
     private fun refresh() {
@@ -184,5 +174,28 @@ class ScheduleSheet : AppSheet() {
                 }
             }.show(manager, TAG)
         }
+    }
+}
+
+/** Wraps the system [TimePickerDialog] so that it survives a rotation; the chosen time goes back to [ScheduleSheet]. */
+class TimePickerFragment : DialogFragment() {
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+        val args = requireArguments()
+        val minute = args.getInt(MINUTE)
+        return TimePickerDialog(
+            requireContext(),
+            { _, hour, min ->
+                parentFragmentManager.setFragmentResult(RESULT, bundleOf(TARGET to args.getString(TARGET), MINUTE to hour * 60 + min))
+            },
+            minute / 60,
+            minute % 60,
+            DateFormat.is24HourFormat(requireContext()),
+        )
+    }
+
+    companion object {
+        const val RESULT = "schedule_time"
+        const val TARGET = "target"
+        const val MINUTE = "minute"
     }
 }
