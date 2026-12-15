@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FlowWavesView: paper waves flowing past a round view (the badge of the "Inactive" card of the home screen). -->
+    <declare-styleable name="FlowWavesView">
+        <!-- The view the lines flow around, a sibling or any view of the same window; its center is the center of the obstacle. -->
+        <attr name="flowAround" format="reference" />
+    </declare-styleable>
+</resources>

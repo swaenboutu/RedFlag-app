@@ -64,6 +64,24 @@
             android:background="@drawable/bg_state_active"
             android:visibility="gone">
 
+            <!--
+                Paper waves, as on the interruption screen: 4 faint lines in the card's text color, drifting in the empty corner
+                on the right of the title and fading out towards it. They pass behind the round badge, which hides them.
+            -->
+            <app.redflag.ui.interruption.PaperWavesView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:wavesColor="@color/state_card_text"
+                app:wavesCount="4"
+                app:wavesFirstLineY="24dp"
+                app:wavesGap="11dp"
+                app:wavesAmplitude="5dp"
+                app:wavesAmplitudeStep="1.2dp"
+                app:wavesAlpha="0.10"
+                app:wavesAlphaStep="0.03"
+                app:wavesFadeFrom="0.42"
+                app:wavesFadeTo="0.75" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -157,6 +175,25 @@
             android:background="@drawable/bg_state_paused"
             android:visibility="gone">
 
+            <!--
+                The paper waves of the "On" card, same lines in the same corner, but frozen at a point of their loop where they
+                cross: Red Flag is resting. They pass behind the round badge, which hides them.
+            -->
+            <app.redflag.ui.interruption.PaperWavesView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:wavesStillAt="0.25"
+                app:wavesColor="@color/ink"
+                app:wavesCount="4"
+                app:wavesFirstLineY="24dp"
+                app:wavesGap="11dp"
+                app:wavesAmplitude="5dp"
+                app:wavesAmplitudeStep="1.2dp"
+                app:wavesAlpha="0.08"
+                app:wavesAlphaStep="0.025"
+                app:wavesFadeFrom="0.42"
+                app:wavesFadeTo="0.75" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -238,6 +275,16 @@
             android:background="@drawable/bg_state_inactive"
             android:visibility="gone">
 
+            <!--
+                Paper waves flowing past the round badge, as a slow current round a pebble: they part around it and fade out
+                towards the text. Inset by the 2 dp outline so they stop inside it.
+            -->
+            <app.redflag.ui.home.FlowWavesView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="2dp"
+                app:flowAround="@+id/inactiveBadge" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -282,6 +329,7 @@
                     </LinearLayout>
 
                     <FrameLayout
+                        android:id="@+id/inactiveBadge"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"

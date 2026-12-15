@@ -5,20 +5,31 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
+<!-- Faint lines drifting behind the content, below the issues: placed from InterstitialActivity, edge to edge. -->
+<app.redflag.ui.interruption.PaperWavesView
+    android:id="@+id/paperWaves"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+
 <!-- The horizontal padding lives here: fitsSystemWindows on the root would replace it. -->
 <LinearLayout
+    android:id="@+id/content"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:paddingStart="24dp"
     android:paddingEnd="24dp">
 
-    <!-- The app's icon, with the Red Flag planted on its top-right corner. -->
+    <!--
+        The app's icon, with the Red Flag planted on its top-right corner. The waving flag's view is a little larger than the
+        flag at rest (room for the motion): the frame is 2 dp wider and 6.5 dp taller than the flag needs, and starts that
+        much higher, so the icon and the flag at rest stay where they were.
+    -->
     <FrameLayout
-        android:layout_width="120dp"
-        android:layout_height="92dp"
+        android:layout_width="122dp"
+        android:layout_height="98.5dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="40dp">
+        android:layout_marginTop="33.5dp">
 
         <ImageView
             android:id="@+id/appIcon"
@@ -28,13 +39,12 @@
             android:background="@drawable/bg_interruption_icon"
             android:importantForAccessibility="no" />
 
-        <ImageView
-            android:layout_width="28dp"
-            android:layout_height="32dp"
-            android:layout_gravity="top|end"
-            android:layout_marginEnd="1dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_flag" />
+        <!-- 39.5 dp high: a flag of 28 x 32 dp at rest, in its bottom-right corner. -->
+        <app.redflag.ui.interruption.WavingFlagView
+            android:id="@+id/flag"
+            android:layout_width="wrap_content"
+            android:layout_height="39.5dp"
+            android:layout_gravity="top|end" />
     </FrameLayout>
 
     <app.redflag.ui.common.HeadingTextView
@@ -63,6 +73,7 @@
 
     <!-- Every issue, separated by dots; the area scrolls if the list is longer than the screen. -->
     <ScrollView
+        android:id="@+id/problemsScroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

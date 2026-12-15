@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <!-- Filled with the card's color: the paper waves of the card pass behind the badge. -->
+    <solid android:color="@color/state_card_bg" />
     <stroke android:width="1.5dp" android:color="@color/state_card_outline" />
 </shape>
