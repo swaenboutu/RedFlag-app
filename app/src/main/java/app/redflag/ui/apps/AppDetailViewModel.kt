@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.redflag.AppContainer
 import app.redflag.R
+import app.redflag.data.BlockingHours
+import app.redflag.data.BlockingSchedule
 import app.redflag.data.ProblemCatalog
 import app.redflag.data.ProblemRef
 import app.redflag.data.toRef
@@ -40,6 +42,14 @@ sealed interface DetailRow {
         val last: Boolean,
     ) : DetailRow
 
+    /** The app's blocking hours: [schedule] its own choice, null when it follows [default] (the settings; null = all day). */
+    data class Schedule(
+        val packageName: String,
+        val appName: String,
+        val schedule: BlockingSchedule?,
+        val default: BlockingHours?,
+    ) : DetailRow
+
     data class Info(val appName: String, val count: Int) : DetailRow
 }
 
@@ -47,15 +57,21 @@ sealed interface DetailRow {
  * Détail d'une application. Chaque case cochée ou décochée est enregistrée aussitôt, comme sur l'écran
  * des problématiques : l'état affiché vient toujours de la base.
  */
-class AppDetailViewModel(container: AppContainer, handle: SavedStateHandle) : ViewModel() {
+class AppDetailViewModel(
+    container: AppContainer,
+    handle: SavedStateHandle,
+    /** False on the welcome tour, which only asks for the issues: the blocking hours are set later, from the app's page. */
+    private val withSchedule: Boolean = true,
+) : ViewModel() {
     private val repository = container.repository
+    private val settings = container.settings
     private val packageName: String = checkNotNull(handle[AppDetailArgs.PACKAGE])
     private val appName: String = handle[AppDetailArgs.LABEL] ?: packageName
 
     /** Les problématiques associées à l'app s'affichent ouvertes ; les thèmes sont fermés au départ. */
     private val expanded = MutableStateFlow(setOf(R.string.category_linked))
 
-    val rows: StateFlow<List<DetailRow>> = combine(
+    private val issueRows = combine(
         repository.monitoredApps,
         repository.customProblems,
         repository.labelOverrides,
@@ -92,6 +108,13 @@ class AppDetailViewModel(container: AppContainer, handle: SavedStateHandle) : Vi
 
             add(DetailRow.Info(appName, current.size))
         }
+    }
+
+    val rows: StateFlow<List<DetailRow>> = combine(issueRows, repository.blockingSchedules, settings.defaultBlockingHours) { rows, schedules, default ->
+        if (!withSchedule) return@combine rows
+        // At the top, right under the app's name, before the issues.
+        val schedule = DetailRow.Schedule(packageName, appName, schedules[packageName], default)
+        rows.take(1) + schedule + rows.drop(1)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun toggleSection(id: Int) = expanded.update { if (id in it) it - id else it + id }

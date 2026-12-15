@@ -53,6 +53,12 @@
                 <include
                     android:id="@+id/rowPause"
                     layout="@layout/item_setting_row" />
+
+                <View style="@style/Widget.Conscience.SettingsDivider" />
+
+                <include
+                    android:id="@+id/rowSchedule"
+                    layout="@layout/item_setting_row" />
             </LinearLayout>
 
             <!-- Display -->

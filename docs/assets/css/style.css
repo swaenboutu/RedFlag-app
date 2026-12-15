@@ -1,16 +1,31 @@
 /* Red Flag: static site, one page per language. No external resource (fonts, scripts, statistics). */
 
+/* Figtree, the app's font (titles in bold), same files as the app: Latin subset, one file per weight. */
 @font-face {
-    font-family: "Bricolage Grotesque";
-    src: url("../fonts/bricolage-grotesque.ttf") format("truetype");
-    font-weight: 200 800;
+    font-family: "Figtree";
+    src: url("../fonts/figtree-400.ttf") format("truetype");
+    font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Inter";
-    src: url("../fonts/inter.ttf") format("truetype");
-    font-weight: 100 900;
+    font-family: "Figtree";
+    src: url("../fonts/figtree-500.ttf") format("truetype");
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/figtree-600.ttf") format("truetype");
+    font-weight: 600;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/figtree-700.ttf") format("truetype");
+    font-weight: 700;
     font-display: swap;
 }
 
@@ -33,8 +48,8 @@
     --ok: #1f9d6b;
     --radius: 20px;
     --shadow: 0 10px 30px rgba(15, 27, 45, 0.14);
-    --font-title: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
-    --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-title: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-text: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --header-h: 64px;
 }
 
@@ -79,7 +94,7 @@ h3 {
 
 h2 {
     font-size: clamp(1.9rem, 4vw, 2.7rem);
-    font-weight: 800;
+    font-weight: 700;
 }
 
 h3 {
@@ -161,7 +176,7 @@ a[href^="https://"]::after {
     color: var(--on-navy);
     text-decoration: none;
     font-family: var(--font-title);
-    font-weight: 800;
+    font-weight: 700;
     font-size: 1.15rem;
     white-space: nowrap;
 }
@@ -322,7 +337,7 @@ section {
 
 .hero h1 {
     font-size: clamp(2.6rem, 6.5vw, 4.6rem);
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .hero h1 em {
@@ -504,7 +519,7 @@ section {
 
 .step-number {
     font-family: var(--font-title);
-    font-weight: 800;
+    font-weight: 700;
     font-size: 4rem;
     line-height: 1;
     color: var(--coral-dark);
@@ -614,7 +629,7 @@ section {
 .faq .theme > summary {
     font-family: var(--font-title);
     font-size: 1.3rem;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .faq .theme > summary small {

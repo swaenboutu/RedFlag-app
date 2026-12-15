@@ -26,6 +26,7 @@ class AppDetailActivity : AppCompatActivity() {
         val adapter = AppDetailAdapter(
             onThemeClick = viewModel::toggleSection,
             onToggle = viewModel::toggle,
+            onScheduleClick = { row -> ScheduleSheet.show(this, row.packageName, row.appName, row.schedule) },
         )
         binding.list.adapter = adapter
         binding.back.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
