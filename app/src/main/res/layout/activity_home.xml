@@ -275,6 +275,16 @@
             android:background="@drawable/bg_state_inactive"
             android:visibility="gone">
 
+            <!--
+                Paper waves flowing past the round badge, as a slow current round a pebble: they part around it and fade out
+                towards the text. Inset by the 2 dp outline so they stop inside it.
+            -->
+            <app.redflag.ui.home.FlowWavesView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="2dp"
+                app:flowAround="@+id/inactiveBadge" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -319,6 +329,7 @@
                     </LinearLayout>
 
                     <FrameLayout
+                        android:id="@+id/inactiveBadge"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
                         android:layout_marginStart="8dp"
