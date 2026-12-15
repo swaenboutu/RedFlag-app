@@ -56,6 +56,7 @@ class InterstitialActivity : AppCompatActivity() {
         binding.btnPause.text = getString(R.string.btn_pause, formatPause(this, container.settings.pauseMinutes.value))
         binding.btnPause.paintFlags = binding.btnPause.paintFlags or Paint.UNDERLINE_TEXT_FLAG
         binding.btnPause.setOnClickListener { pause() }
+        placePaperWaves()
 
         load(targetPackage)
     }
@@ -72,12 +73,27 @@ class InterstitialActivity : AppCompatActivity() {
         if (pkg != targetPackage) {
             targetPackage = pkg
             load(pkg)
+            binding.flag.replay()
         }
     }
 
     override fun onStart() {
         super.onStart()
         answered = false
+        // Each time the screen comes back (after Home, or for the same app), the flag waves again.
+        binding.flag.replay()
+    }
+
+    /**
+     * The paper waves sit just under the issues, above the question: their lowest line follows the bottom of the issues'
+     * area whenever the layout changes (rotation, text size, window insets).
+     */
+    private fun placePaperWaves() {
+        val gap = PAPER_WAVES_GAP_DP * resources.displayMetrics.density
+        binding.problemsScroll.addOnLayoutChangeListener { scroll, _, _, _, _, _, _, _, _ ->
+            val bottom = binding.content.top + scroll.bottom - binding.paperWaves.top
+            binding.paperWaves.lowestLineY = bottom - gap
+        }
     }
 
     /**
@@ -159,6 +175,9 @@ class InterstitialActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_PACKAGE = "package"
+
+        /** Space between the lowest paper wave and the bottom of the issues' area (the question starts there). */
+        private const val PAPER_WAVES_GAP_DP = 34f
 
         fun intent(context: Context, packageName: String) =
             Intent(context, InterstitialActivity::class.java)
